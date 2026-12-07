@@ -20,12 +20,12 @@ $doors = array(
 	),
 	array(
 		'class' => ' door--cbd',
-		'img'   => 'oil-desk.jpg',
-		'alt'   => __( 'COFiFi CBD oil on a desk beside a cup of coffee', 'cofifi' ),
-		'kicker'=> __( '02 — The Apothecary', 'cofifi' ),
-		'title' => __( 'COFiFi CBD Oil', 'cofifi' ),
-		'copy'  => __( 'Focus, 150 mg in 30 ml. Third-party tested, under 0.3% THC, and made to sit alongside your morning cup rather than replace it.', 'cofifi' ),
-		'cta'   => __( 'Shop CBD oil', 'cofifi' ),
+		'img'   => 'drip-range.webp',
+		'alt'   => __( 'Three COFiFi 10 gram drip bags: Love Coffee, CBD Coffee Focus and CBD + Coffee', 'cofifi' ),
+		'kicker'=> __( '02 — The Drip Bar', 'cofifi' ),
+		'title' => __( 'Single-Use Drip Bags', 'cofifi' ),
+		'copy'  => __( 'One cup, 10 grams, no machine. Love, Ethiopian, Ashwagandha, Magic Dose, and the two CBD roasts. Sit one on your cup and pour.', 'cofifi' ),
+		'cta'   => __( 'Shop drip bags', 'cofifi' ),
 		'link'  => 'link-arrow link-arrow--teal',
 	),
 );

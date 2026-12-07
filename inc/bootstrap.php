@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COFIFI_BOOTSTRAP', 7 );
+define( 'COFIFI_BOOTSTRAP', 8 );
 
 /**
  * Run any bootstrap steps this install has not reached yet.
@@ -53,7 +53,10 @@ function cofifi_bootstrap_footer_shop_menu() {
 
 	$menu_id = (int) $locations['footer-shop'];
 	$items   = wp_get_nav_menu_items( $menu_id );
-	$seeded  = array( 'COFiFi Coffee', 'Cofifi Coffee', 'Coffee CBD+', 'CBD Oil — Focus', 'Bundles' );
+	$seeded  = array(
+		'COFiFi Coffee', 'Cofifi Coffee', 'Coffee CBD+', 'CBD Oil — Focus', 'Bundles',
+		'CBD + Coffee', 'Rasta Roast',
+	);
 
 	if ( $items ) {
 		foreach ( $items as $item ) {
@@ -69,10 +72,10 @@ function cofifi_bootstrap_footer_shop_menu() {
 	$shop = wc_get_page_permalink( 'shop' );
 
 	$wanted = array(
-		array( __( 'COFiFi Coffee', 'cofifi' ), 'coffee' ),
-		array( __( 'CBD + Coffee', 'cofifi' ), 'cbd-plus' ),
-		array( __( 'Rasta Roast', 'cofifi' ), 'rasta-roast' ),
-		array( __( 'CBD Oil — Focus', 'cofifi' ), 'cbd-oil' ),
+		array( __( 'Coffee', 'cofifi' ), 'coffee' ),
+		array( __( 'Drip Bags', 'cofifi' ), 'drip' ),
+		array( __( 'THC Cordials', 'cofifi' ), 'cordial' ),
+		array( __( 'CBD', 'cofifi' ), 'cbd' ),
 	);
 
 	foreach ( $wanted as $row ) {

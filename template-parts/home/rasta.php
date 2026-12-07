@@ -2,6 +2,12 @@
 /**
  * Rasta Roast — the Mada Kush sub-brand band.
  *
+ * NOT CURRENTLY RENDERED. Rasta Roast is not on the December 2026 price list,
+ * so front-page.php loads template-parts/home/cordial instead. The file is kept
+ * rather than deleted because the sub-brand may come back: put the line
+ * get_template_part( 'template-parts/home/rasta' ) back in front-page.php and
+ * un-retire RR-MK-THC500-150 in inc/catalogue.php and it returns as it was.
+ *
  * Copy describes the product and the restriction. No effect is described, and
  * no health claim is made. See the README.
  *

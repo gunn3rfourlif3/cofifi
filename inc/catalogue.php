@@ -6,18 +6,32 @@
  * install that is already running up to date from the same data. Keep it here so
  * the two can never drift.
  *
- * EVERY FIGURE HERE IS TAKEN OFF THE PACKAGING. Names, weights and cannabinoid
- * strengths are what is printed on the bags:
+ * PRICES AND NAMES COME FROM THE OWNERS' PRICE LIST (Price-List.txt, 7 Dec 2026).
+ * Strengths, weights and flavour names come off the packaging in the product
+ * photographs. Where the two disagreed, the packaging won and it is noted below.
  *
- *   COFFEE            100% Ethiopian · creamy, smooth, low acidity
- *                     Roasted by women, the traditional way
- *   CBD + COFFEE      THC 150 mg or THC 750 mg · 250 gram
- *                     Handroasted in SA · 100% Ethiopian · creamy, smooth, no acidity
- *                     Manufactured according to SAHPRA & MCC standards
- *   RASTA ROAST       Mada Kush · THC + Coffee 500 mg · 150 g · 18+
- *                     Hand roasted and infused with love by black families
+ *   COFFEE 250 g      Ethiopian · CBD focus · CBD plus · Ashwagandha · Magic Dose
+ *   DRIP BAGS 10 g    single-use drip bags, same six roasts plus Love
+ *   THC CORDIAL       100 ml · 300 mg per bottle · 30 mg per 10 ml
+ *                     Blueberry · Watermelon · Passion Fruit · Lime
  *
- * PRICES ARE SAMPLE VALUES and so is [batch number]. Replace both before launch.
+ * KNOWN GAPS, carried deliberately rather than invented:
+ *
+ *  - The price list calls the cordials "CBD plus cordial". Every bottle is
+ *    printed "THC CORDIAL". The packaging is what a customer holds, so they are
+ *    listed as THC and carry the THC notice. Confirmed with the owner.
+ *  - No 250 g bag has been photographed — every photo is a 10 g drip bag. The
+ *    250 g line reuses the existing studio packshots. Ashwagandha and Magic Dose
+ *    have no packshot of their own and share pack-hero.webp; both need a real
+ *    photograph before launch.
+ *  - There is no photograph of a plain Ethiopian drip bag either; it borrows the
+ *    250 g packshot.
+ *  - No strength is printed on any 250 g bag in the material supplied, so none is
+ *    stated here. The 10 g bags state theirs because the bags do.
+ *
+ * NOTHING HERE HAS BEEN LEGALLY REVIEWED. See deploy/BLAST-RADIUS.md and the
+ * owner review pack: the cannabis position for this catalogue is still open, and
+ * Magic Dose raises a separate question again.
  *
  * @package Cofifi
  */
@@ -31,16 +45,39 @@ defined( 'ABSPATH' ) || exit;
  * notice; `thc` gates the stronger THC notice. Rename one and a legal notice
  * disappears from a product page without any other symptom.
  *
+ * `cbd-oil` and `rasta-roast` are kept although nothing is filed under them any
+ * more — the terms carry the notice rules, and deleting a term that an archived
+ * product still points at is how the notice quietly stops rendering.
+ *
  * @return array slug => name.
  */
 function cofifi_product_categories() {
 	return array(
 		'coffee'      => __( 'Coffee', 'cofifi' ),
+		'drip'        => __( 'Drip Bags', 'cofifi' ),
+		'cordial'     => __( 'Cordials', 'cofifi' ),
 		'cbd'         => __( 'CBD', 'cofifi' ),
 		'cbd-oil'     => __( 'CBD Oil', 'cofifi' ),
 		'cbd-plus'    => __( 'Coffee CBD+', 'cofifi' ),
 		'thc'         => __( 'THC', 'cofifi' ),
 		'rasta-roast' => __( 'Rasta Roast', 'cofifi' ),
+	);
+}
+
+/**
+ * Seeded products that are no longer sold.
+ *
+ * The seeder never deletes. These are moved to draft instead, and only if they
+ * still carry the `_cofifi_seeded` marker — a product the shop has taken over by
+ * hand is left published whatever this list says. Orders, URLs and media survive.
+ *
+ * @return string[] SKUs.
+ */
+function cofifi_retired_skus() {
+	return array(
+		'COF-CBD-THC750-250', // No 750 mg bag on the new price list.
+		'RR-MK-THC500-150',   // Rasta Roast is not on the new price list.
+		'COF-OIL-30',         // The CBD oil is not on the new price list.
 	);
 }
 
@@ -53,21 +90,27 @@ function cofifi_product_categories() {
  * @return array[]
  */
 function cofifi_catalogue() {
+	$roast = __( "100% Ethiopian beans, handroasted in South Africa the traditional way. Creamy, smooth and low in acidity.", 'cofifi' );
+
+	$thc_notice  = __( "Contains THC. Not for sale to anyone under 18. Edible cannabinoids can take up to two hours to be felt, so start with a small serving and wait before taking another. Do not drive or operate machinery after taking it.", 'cofifi' );
+	$drip_notice = __( "One 10 gram single-use drip bag. Sit it on your cup, pour hot water through it, throw the bag away.", 'cofifi' );
+
 	$catalogue = array(
 
-		/* ---------------------------------------------------------------
-		 * COFiFi — the house line
-		 * ------------------------------------------------------------ */
+		/* ===============================================================
+		 * COFFEE — 250 g bags
+		 * ============================================================ */
 		array(
-			'sku'        => 'COF-COFFEE-250',
-			'name'       => __( 'COFiFi Coffee', 'cofifi' ),
-			'price'      => '265.00',
+			'sku'        => 'COF-ETH-250',
+			'renames'    => array( 'COF-COFFEE-250' ),
+			'name'       => __( 'Ethiopian Coffee — 250 g', 'cofifi' ),
+			'price'      => '150.00',
 			'image'      => 'prod-coffee-sq.webp',
 			'cats'       => array( 'coffee' ),
-			'featured'   => false,
+			'featured'   => true,
 			'weight'     => '0.25',
-			'short'      => __( 'Creamy, smooth and low in acidity. The everyday bag — 100% Ethiopian, pan-roasted the traditional way. No cannabinoids.', 'cofifi' ),
-			'long'       => __( "100% Ethiopian beans, roasted by women in the traditional way and packed in small batches.\n\nCreamy, smooth and low in acidity — the bag we hand people who say they do not like black coffee.\n\nThis is the plain roast. It contains no CBD and no THC.", 'cofifi' ),
+			'short'      => __( 'The everyday bag. 100% Ethiopian, pan-roasted the traditional way. No cannabinoids, no adaptogens — just the coffee.', 'cofifi' ),
+			'long'       => $roast . "\n\n" . __( "This is the plain roast — the bag we hand people who say they do not like black coffee. It contains no CBD, no THC and no added botanicals.", 'cofifi' ),
 			'attributes' => array(
 				'Origin' => __( '100% Ethiopian', 'cofifi' ),
 				'Roast'  => __( 'Traditional pan-roast, medium', 'cofifi' ),
@@ -76,89 +119,187 @@ function cofifi_catalogue() {
 		),
 
 		array(
-			'sku'        => 'COF-CBD-THC150-250',
-			'renames'    => array( 'COF-CBD-250' ),
-			'name'       => __( 'COFiFi CBD + Coffee — THC 150 mg', 'cofifi' ),
-			'price'      => '395.00',
+			'sku'        => 'COF-FOCUS-250',
+			'name'       => __( 'CBD Coffee Focus — 250 g', 'cofifi' ),
+			'price'      => '250.00',
 			'image'      => 'prod-cbd150-sq.webp',
-			'cats'       => array( 'coffee', 'cbd', 'cbd-plus', 'thc' ),
+			'cats'       => array( 'coffee', 'cbd' ),
 			'featured'   => true,
 			'weight'     => '0.25',
-			'short'      => __( 'Our Ethiopian roast with CBD and 150 mg of THC in a 250 g bag. Handroasted in South Africa. Strictly 18+.', 'cofifi' ),
-			'long'       => __( "Handroasted in SA from 100% Ethiopian beans — creamy, smooth, no acidity — infused with CBD and 150 mg of THC per 250 gram bag.\n\nManufactured according to SAHPRA and MCC standards. This is the milder of the two strengths; the 750 mg bag is the same coffee, five times the THC.\n\nContains THC. Not for sale to anyone under 18. Do not drive or operate machinery after drinking it.", 'cofifi' ),
+			'short'      => __( 'The Ethiopian roast with CBD. A 250 g bag.', 'cofifi' ),
+			'long'       => $roast . "\n\n" . __( "Infused with CBD. The strength printed on the 10 g drip bag of the same roast is 30 mg; no strength is printed on the 250 g bag, so none is stated here.", 'cofifi' ),
 			'attributes' => array(
-				'Origin'   => __( '100% Ethiopian', 'cofifi' ),
-				'Roast'    => __( 'Handroasted in South Africa', 'cofifi' ),
-				'Weight'   => __( '250 g', 'cofifi' ),
-				'THC'      => __( '150 mg per bag', 'cofifi' ),
-				'Standard' => __( 'SAHPRA &amp; MCC', 'cofifi' ),
-				'Batch'    => __( '[batch number]', 'cofifi' ),
+				'Origin' => __( '100% Ethiopian', 'cofifi' ),
+				'Roast'  => __( 'Handroasted in South Africa', 'cofifi' ),
+				'Weight' => __( '250 g', 'cofifi' ),
+				'Batch'  => __( '[batch number]', 'cofifi' ),
 			),
 		),
 
 		array(
-			'sku'        => 'COF-CBD-THC750-250',
-			'name'       => __( 'COFiFi CBD + Coffee — THC 750 mg', 'cofifi' ),
-			'price'      => '545.00',
+			'sku'        => 'COF-PLUS-250',
+			'renames'    => array( 'COF-CBD-THC150-250', 'COF-CBD-250' ),
+			'name'       => __( 'CBD + Coffee Plus — 250 g', 'cofifi' ),
+			'price'      => '300.00',
 			'image'      => 'prod-cbd750-sq.webp',
 			'cats'       => array( 'coffee', 'cbd', 'cbd-plus', 'thc' ),
-			'featured'   => false,
-			'weight'     => '0.25',
-			'short'      => __( 'The same 250 g bag at 750 mg of THC. The strong one. Strictly 18+ — start with a small serving.', 'cofifi' ),
-			'long'       => __( "Handroasted in SA from 100% Ethiopian beans — creamy, smooth, no acidity — infused with CBD and 750 mg of THC per 250 gram bag.\n\nManufactured according to SAHPRA and MCC standards. This is the strongest coffee we pack.\n\nContains THC. Not for sale to anyone under 18. Edible cannabinoids can take up to two hours to be felt, so measure a small serving and wait before making another. Do not drive or operate machinery after drinking it.", 'cofifi' ),
-			'attributes' => array(
-				'Origin'   => __( '100% Ethiopian', 'cofifi' ),
-				'Roast'    => __( 'Handroasted in South Africa', 'cofifi' ),
-				'Weight'   => __( '250 g', 'cofifi' ),
-				'THC'      => __( '750 mg per bag', 'cofifi' ),
-				'Standard' => __( 'SAHPRA &amp; MCC', 'cofifi' ),
-				'Batch'    => __( '[batch number]', 'cofifi' ),
-			),
-		),
-
-		/* ---------------------------------------------------------------
-		 * Rasta Roast — the Mada Kush sub-brand
-		 * ------------------------------------------------------------ */
-		array(
-			'sku'        => 'RR-MK-THC500-150',
-			'name'       => __( 'Rasta Roast Mada Kush Coffee — THC 500 mg', 'cofifi' ),
-			'price'      => '420.00',
-			'image'      => 'prod-rasta-sq.webp',
-			'cats'       => array( 'coffee', 'thc', 'rasta-roast' ),
 			'featured'   => true,
-			'weight'     => '0.15',
-			'short'      => __( 'Local coffee, hand roasted and infused with 500 mg of THC in a 150 g bag. Lab tested. Strictly 18+.', 'cofifi' ),
-			'long'       => __( "Rasta Roast is the Mada Kush line: our delicious, creamy local coffee, hand roasted and infused with love by black families.\n\n500 mg of THC per 150 g bag. Lab tested, premium quality.\n\nContains THC. Not for sale to anyone under 18. Edible cannabinoids can take up to two hours to be felt, so measure a small serving and wait before making another. Do not drive or operate machinery after drinking it.", 'cofifi' ),
+			'weight'     => '0.25',
+			'short'      => __( 'Full spectrum CBD plus, in a 250 g bag. Contains THC. Strictly 18+.', 'cofifi' ),
+			'long'       => $roast . "\n\n" . __( "Infused with full spectrum CBD plus. The 10 g drip bag of the same roast is printed THC 50 mg; no strength is printed on the 250 g bag, so none is stated here.", 'cofifi' ) . "\n\n" . $thc_notice,
 			'attributes' => array(
-				'Origin' => __( 'Local, hand roasted', 'cofifi' ),
-				'Weight' => __( '150 g', 'cofifi' ),
-				'THC'    => __( '500 mg per bag', 'cofifi' ),
+				'Origin' => __( '100% Ethiopian', 'cofifi' ),
+				'Roast'  => __( 'Handroasted in South Africa', 'cofifi' ),
+				'Weight' => __( '250 g', 'cofifi' ),
 				'Age'    => __( '18+', 'cofifi' ),
 				'Batch'  => __( '[batch number]', 'cofifi' ),
 			),
 		),
 
-		/* ---------------------------------------------------------------
-		 * The Apothecary
-		 * ------------------------------------------------------------ */
 		array(
-			'sku'        => 'COF-OIL-30',
-			'name'       => __( 'COFiFi CBD Oil — Focus', 'cofifi' ),
-			'price'      => '620.00',
-			'image'      => 'oil-white.jpg',
-			'cats'       => array( 'cbd', 'cbd-oil' ),
+			'sku'        => 'COF-ASH-250',
+			'name'       => __( 'Ashwagandha Coffee — 250 g', 'cofifi' ),
+			'price'      => '250.00',
+			'image'      => 'pack-hero.webp', // No Ashwagandha packshot yet.
+			'cats'       => array( 'coffee' ),
 			'featured'   => false,
-			'weight'     => '0.05',
-			'short'      => __( 'Broad-spectrum extract, 150 mg in 30 ml, with a graduated dropper. Contains less than 0.3% THC.', 'cofifi' ),
-			'long'       => __( "Broad-spectrum extract in a 30 ml amber bottle, with a graduated dropper so a dose is a measurement rather than a squeeze.\n\nEvery batch is tested by an independent laboratory and the certificate is published against the batch number on the label.", 'cofifi' ),
+			'weight'     => '0.25',
+			'short'      => __( 'The Ethiopian roast with ashwagandha. A 250 g bag.', 'cofifi' ),
+			'long'       => $roast . "\n\n" . __( "Blended with ashwagandha root. No cannabinoids.", 'cofifi' ),
 			'attributes' => array(
-				'CBD'   => __( '150 mg broad spectrum', 'cofifi' ),
-				'THC'   => __( 'Less than 0.3%', 'cofifi' ),
-				'Size'  => __( '30 ml / 1 fl oz', 'cofifi' ),
-				'Batch' => __( '[batch number]', 'cofifi' ),
+				'Origin' => __( '100% Ethiopian', 'cofifi' ),
+				'Blend'  => __( 'Ashwagandha root', 'cofifi' ),
+				'Weight' => __( '250 g', 'cofifi' ),
+			),
+		),
+
+		array(
+			'sku'        => 'COF-MAGIC-250',
+			'name'       => __( 'Magic Dose Coffee — 250 g', 'cofifi' ),
+			'price'      => '300.00',
+			'image'      => 'pack-hero.webp', // No Magic Dose packshot yet.
+			'cats'       => array( 'coffee' ),
+			'featured'   => false,
+			'weight'     => '0.25',
+			'short'      => __( 'The Ethiopian roast, Magic Dose blend. A 250 g bag. Strictly 18+.', 'cofifi' ),
+			'long'       => $roast . "\n\n" . __( "The 10 g bag of this roast is printed Magic Mushroom Coffee. Not for sale to anyone under 18.", 'cofifi' ),
+			'attributes' => array(
+				'Origin' => __( '100% Ethiopian', 'cofifi' ),
+				'Weight' => __( '250 g', 'cofifi' ),
+				'Age'    => __( '18+', 'cofifi' ),
+				'Batch'  => __( '[batch number]', 'cofifi' ),
+			),
+		),
+
+		/* ===============================================================
+		 * DRIP BAGS — 10 g, single use
+		 * ============================================================ */
+		array(
+			'sku'        => 'COF-DRIP-ETH-10',
+			'name'       => __( 'Ethiopian Drip Bag — 10 g', 'cofifi' ),
+			'price'      => '50.00',
+			'image'      => 'prod-coffee-sq.webp', // No plain Ethiopian drip-bag photo yet.
+			'cats'       => array( 'coffee', 'drip' ),
+			'featured'   => false,
+			'weight'     => '0.01',
+			'short'      => __( 'One cup of the plain Ethiopian roast, anywhere you can boil water. No cannabinoids.', 'cofifi' ),
+			'long'       => $drip_notice . "\n\n" . $roast . "\n\n" . __( "No CBD, no THC.", 'cofifi' ),
+			'attributes' => array(
+				'Origin' => __( '100% Ethiopian', 'cofifi' ),
+				'Weight' => __( '10 g, single use', 'cofifi' ),
+			),
+		),
+
+		array(
+			'sku'        => 'COF-DRIP-LOVE-10',
+			'name'       => __( 'Love Coffee Drip Bag — 10 g', 'cofifi' ),
+			'price'      => '50.00',
+			'image'      => 'drip-love-10g-sq.webp',
+			'cats'       => array( 'coffee', 'drip' ),
+			'featured'   => true,
+			'weight'     => '0.01',
+			'short'      => __( 'One cup of Love Coffee. 100% Ethiopian, creamy, smooth, low in acidity.', 'cofifi' ),
+			'long'       => $drip_notice . "\n\n" . $roast,
+			'attributes' => array(
+				'Origin' => __( '100% Ethiopian', 'cofifi' ),
+				'Weight' => __( '10 g, single use', 'cofifi' ),
+			),
+		),
+
+		array(
+			'sku'        => 'COF-DRIP-ASH-10',
+			'name'       => __( 'Ashwagandha Coffee Drip Bag — 10 g', 'cofifi' ),
+			'price'      => '50.00',
+			'image'      => 'drip-ashwagandha-10g-sq.webp',
+			'cats'       => array( 'coffee', 'drip' ),
+			'featured'   => false,
+			'weight'     => '0.01',
+			'short'      => __( 'One cup of the ashwagandha roast. No cannabinoids.', 'cofifi' ),
+			'long'       => $drip_notice . "\n\n" . $roast . "\n\n" . __( "Blended with ashwagandha root.", 'cofifi' ),
+			'attributes' => array(
+				'Origin' => __( '100% Ethiopian', 'cofifi' ),
+				'Blend'  => __( 'Ashwagandha root', 'cofifi' ),
+				'Weight' => __( '10 g, single use', 'cofifi' ),
+			),
+		),
+
+		array(
+			'sku'        => 'COF-DRIP-FOCUS-10',
+			'name'       => __( 'CBD Coffee Focus Drip Bag — 10 g', 'cofifi' ),
+			'price'      => '50.00',
+			'image'      => 'drip-cbd-focus-10g-sq.webp',
+			'cats'       => array( 'coffee', 'drip', 'cbd' ),
+			'featured'   => true,
+			'weight'     => '0.01',
+			'short'      => __( 'One cup of the Focus CBD roast. 30 mg, printed on the bag.', 'cofifi' ),
+			'long'       => $drip_notice . "\n\n" . $roast . "\n\n" . __( "Infused with CBD at 30 mg per bag.", 'cofifi' ),
+			'attributes' => array(
+				'Origin' => __( '100% Ethiopian', 'cofifi' ),
+				'CBD'    => __( '30 mg per bag', 'cofifi' ),
+				'Weight' => __( '10 g, single use', 'cofifi' ),
+				'Batch'  => __( '[batch number]', 'cofifi' ),
+			),
+		),
+
+		array(
+			'sku'        => 'COF-DRIP-PLUS-10',
+			'name'       => __( 'CBD + Coffee Plus Drip Bag — 10 g', 'cofifi' ),
+			'price'      => '70.00',
+			'image'      => 'drip-cbd-plus-10g-sq.webp',
+			'cats'       => array( 'coffee', 'drip', 'cbd', 'cbd-plus', 'thc' ),
+			'featured'   => true,
+			'weight'     => '0.01',
+			'short'      => __( 'One cup of full spectrum CBD plus. THC 50 mg, printed on the bag. Strictly 18+.', 'cofifi' ),
+			'long'       => $drip_notice . "\n\n" . $roast . "\n\n" . __( "Full spectrum CBD plus, THC 50 mg per bag.", 'cofifi' ) . "\n\n" . $thc_notice,
+			'attributes' => array(
+				'Origin' => __( '100% Ethiopian', 'cofifi' ),
+				'THC'    => __( '50 mg per bag', 'cofifi' ),
+				'Weight' => __( '10 g, single use', 'cofifi' ),
+				'Age'    => __( '18+', 'cofifi' ),
+				'Batch'  => __( '[batch number]', 'cofifi' ),
+			),
+		),
+
+		array(
+			'sku'        => 'COF-DRIP-MAGIC-10',
+			'name'       => __( 'Magic Dose Coffee Drip Bag — 10 g', 'cofifi' ),
+			'price'      => '70.00',
+			'image'      => 'drip-magic-dose-10g-sq.webp',
+			'cats'       => array( 'coffee', 'drip' ),
+			'featured'   => false,
+			'weight'     => '0.01',
+			'short'      => __( 'One cup of the Magic Dose roast. Strictly 18+.', 'cofifi' ),
+			'long'       => $drip_notice . "\n\n" . $roast . "\n\n" . __( "Printed Magic Mushroom Coffee on the bag. Not for sale to anyone under 18.", 'cofifi' ),
+			'attributes' => array(
+				'Origin' => __( '100% Ethiopian', 'cofifi' ),
+				'Weight' => __( '10 g, single use', 'cofifi' ),
+				'Age'    => __( '18+', 'cofifi' ),
+				'Batch'  => __( '[batch number]', 'cofifi' ),
 			),
 		),
 	);
+
+	$catalogue = array_merge( $catalogue, cofifi_catalogue_cordials() );
 
 	/**
 	 * Filter the seed catalogue.
@@ -166,6 +307,58 @@ function cofifi_catalogue() {
 	 * @param array[] $catalogue Seed products.
 	 */
 	return apply_filters( 'cofifi_catalogue', $catalogue );
+}
+
+/**
+ * The THC cordials — four flavours off one template.
+ *
+ * Listed as THC, not CBD. The price list calls them "CBD plus cordial" but every
+ * bottle is printed THC CORDIAL, 300 mg, 30 mg per 10 ml. The label is what a
+ * customer reads, and the category decides which legal notice renders, so the
+ * label wins. Do not move these to `cbd` without new bottles to match.
+ *
+ * @return array[]
+ */
+function cofifi_catalogue_cordials() {
+	$flavours = array(
+		'BLU' => array( __( 'Blueberry', 'cofifi' ), 'cordial-blueberry-sq.webp', true ),
+		'WML' => array( __( 'Watermelon', 'cofifi' ), 'cordial-watermelon-sq.webp', true ),
+		'PAS' => array( __( 'Passion Fruit', 'cofifi' ), 'cordial-passion-fruit-sq.webp', false ),
+		'LIM' => array( __( 'Lime', 'cofifi' ), 'cordial-lime-sq.webp', false ),
+	);
+
+	$notice = __( "Contains THC. Not for sale to anyone under 18. Edible cannabinoids can take up to two hours to be felt, so start with a small serving and wait before taking another. Do not drive or operate machinery after taking it.", 'cofifi' );
+
+	$out = array();
+
+	foreach ( $flavours as $code => $row ) {
+		list( $flavour, $image, $featured ) = $row;
+
+		$out[] = array(
+			'sku'        => 'COF-CORD-' . $code . '-100',
+			/* translators: %s: flavour, e.g. Blueberry. */
+			'name'       => sprintf( __( 'THC Cordial — %s', 'cofifi' ), $flavour ),
+			'price'      => '150.00',
+			'image'      => $image,
+			'cats'       => array( 'cordial', 'thc' ),
+			'featured'   => $featured,
+			'weight'     => '0.1',
+			/* translators: %s: flavour, e.g. Blueberry. */
+			'short'      => sprintf( __( '%s cordial, 100 ml. 300 mg THC a bottle, 30 mg per 10 ml. Mix with a cold drink over ice. Strictly 18+.', 'cofifi' ), $flavour ),
+			/* translators: %s: flavour, e.g. Blueberry. */
+			'long'       => sprintf( __( "%s cordial in a 100 ml bottle. 300 mg of THC a bottle, 30 mg per 10 ml.\n\nA single shot is 20 ml. Mix it into a 250 ml cup with a cold drink and ice.", 'cofifi' ), $flavour ) . "\n\n" . $notice,
+			'attributes' => array(
+				'Flavour'  => $flavour,
+				'Size'     => __( '100 ml', 'cofifi' ),
+				'THC'      => __( '300 mg per bottle (30 mg / 10 ml)', 'cofifi' ),
+				'Serving'  => __( '20 ml single shot', 'cofifi' ),
+				'Age'      => __( '18+', 'cofifi' ),
+				'Batch'    => __( '[batch number]', 'cofifi' ),
+			),
+		);
+	}
+
+	return $out;
 }
 
 /**
@@ -188,6 +381,40 @@ function cofifi_seed_categories() {
 }
 
 /**
+ * Unpublish seeded products that have left the catalogue.
+ *
+ * Draft, never delete, and only ever a product still carrying the
+ * `_cofifi_seeded` marker. A product the shop has edited by hand has been taken
+ * over and is left alone — the price list is our source of truth, not theirs.
+ *
+ * @return int Number of products drafted.
+ */
+function cofifi_retire_products() {
+	$retired = 0;
+
+	if ( ! function_exists( 'wc_get_product_id_by_sku' ) ) {
+		return $retired;
+	}
+
+	foreach ( cofifi_retired_skus() as $sku ) {
+		$product_id = wc_get_product_id_by_sku( $sku );
+
+		if ( ! $product_id || ! get_post_meta( $product_id, '_cofifi_seeded', true ) ) {
+			continue;
+		}
+
+		if ( 'publish' !== get_post_status( $product_id ) ) {
+			continue;
+		}
+
+		wp_update_post( array( 'ID' => $product_id, 'post_status' => 'draft' ) );
+		++$retired;
+	}
+
+	return $retired;
+}
+
+/**
  * Seed or update the catalogue.
  *
  * Creates what is missing. Updates a product only when it carries the
@@ -195,10 +422,10 @@ function cofifi_seed_categories() {
  * overwritten. Never deletes.
  *
  * @param bool $update_existing Refresh seeded products that already exist.
- * @return array counts: created, updated, skipped.
+ * @return array counts: created, updated, skipped, repriced.
  */
 function cofifi_seed_products( $update_existing = true ) {
-	$counts = array( 'created' => 0, 'updated' => 0, 'skipped' => 0 );
+	$counts = array( 'created' => 0, 'updated' => 0, 'skipped' => 0, 'repriced' => 0 );
 
 	if ( ! function_exists( 'wc_get_product_id_by_sku' ) ) {
 		return $counts;
@@ -245,10 +472,30 @@ function cofifi_seed_products( $update_existing = true ) {
 		$product->set_weight( $item['weight'] );
 		$product->set_featured( $item['featured'] );
 
-		// Price and stock are the shop's business once it is live — only set
-		// them when the product is new.
-		if ( $is_new ) {
+		/*
+		 * Price.
+		 *
+		 * This used to be set on creation only, so that the shop owned its own
+		 * prices once the site was live. That was right until the owners sent a
+		 * real price list and every seeded product was still carrying a sample
+		 * figure — "set once" meant the sample figures were the ones that would
+		 * have gone live.
+		 *
+		 * So: remember the price we seeded. Replace it only while the shop's
+		 * price still matches what we last put there. The moment anyone edits a
+		 * price in wp-admin it stops matching and we never touch it again.
+		 */
+		$seeded_price  = (string) get_post_meta( $product->get_id(), '_cofifi_price', true );
+		$current_price = (string) $product->get_regular_price();
+
+		if ( $is_new || '' === $current_price || $current_price === $seeded_price ) {
+			if ( ! $is_new && $current_price !== $item['price'] ) {
+				++$counts['repriced'];
+			}
 			$product->set_regular_price( $item['price'] );
+		}
+
+		if ( $is_new ) {
 			$product->set_manage_stock( true );
 			$product->set_stock_quantity( 40 );
 		}
@@ -279,6 +526,7 @@ function cofifi_seed_products( $update_existing = true ) {
 		$product_id = $product->save();
 
 		update_post_meta( $product_id, '_cofifi_seeded', '1' );
+		update_post_meta( $product_id, '_cofifi_price', $item['price'] );
 
 		$attachment_id = cofifi_sideload_theme_image( $item['image'], $product_id );
 		if ( $attachment_id ) {
@@ -287,6 +535,8 @@ function cofifi_seed_products( $update_existing = true ) {
 
 		++$counts[ $is_new ? 'created' : 'updated' ];
 	}
+
+	$counts['retired'] = cofifi_retire_products();
 
 	return $counts;
 }

@@ -24,7 +24,7 @@ get_header();
 	get_template_part( 'template-parts/home/range' );
 	get_template_part( 'template-parts/home/story' );
 	get_template_part( 'template-parts/home/cbd' );
-	get_template_part( 'template-parts/home/rasta' );
+	get_template_part( 'template-parts/home/cordial' );
 	get_template_part( 'template-parts/home/why' );
 	get_template_part( 'template-parts/home/gallery' );
 	get_template_part( 'template-parts/home/subscribe' );
