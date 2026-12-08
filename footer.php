@@ -18,7 +18,8 @@ defined( 'ABSPATH' ) || exit;
 				<p class="small" style="color:var(--dim)">
 					<?php echo esc_html( cofifi_option( 'address_line_1' ) ); ?><br>
 					<?php echo esc_html( cofifi_option( 'address_line_2' ) ); ?><br>
-					<?php echo esc_html( cofifi_option( 'email' ) ); ?>
+					<?php echo esc_html( cofifi_option( 'email' ) ); ?><br>
+					<?php echo esc_html( cofifi_option( 'phone' ) ); ?>
 				</p>
 			</div>
 
@@ -61,11 +62,14 @@ defined( 'ABSPATH' ) || exit;
 			<div class="footer-col">
 				<h5><?php esc_html_e( 'Follow', 'cofifi' ); ?></h5>
 				<?php
-				cofifi_menu( 'footer-follow', array(
-					__( 'Instagram', 'cofifi' ) => '#',
-					__( 'TikTok', 'cofifi' )    => '#',
-					__( 'Wholesale', 'cofifi' ) => home_url( '/wholesale/' ),
-				) );
+				$cofifi_follow = array(
+					__( 'Instagram', 'cofifi' ) => cofifi_option( 'instagram_url' ),
+					__( 'TikTok', 'cofifi' )    => cofifi_option( 'tiktok_url' ),
+					__( 'Facebook', 'cofifi' )  => cofifi_option( 'facebook_url' ),
+				);
+				$cofifi_follow = array_filter( $cofifi_follow );
+				$cofifi_follow[ __( 'Wholesale', 'cofifi' ) ] = home_url( '/wholesale/' );
+				cofifi_menu( 'footer-follow', $cofifi_follow );
 				?>
 			</div>
 		</div>

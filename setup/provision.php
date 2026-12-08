@@ -251,8 +251,8 @@ if ( ! $skip_menus ) {
 		'footer-follow' => array(
 			'name'  => 'Footer — Follow',
 			'items' => array(
-				array( 'Instagram', '#' ),
-				array( 'TikTok', '#' ),
+				array( 'Instagram', cofifi_option( 'instagram_url' ) ),
+				array( 'TikTok', cofifi_option( 'tiktok_url' ) ),
 				array( 'Wholesale', get_permalink( $page_ids['wholesale'] ) ),
 			),
 		),

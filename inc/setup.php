@@ -85,6 +85,10 @@ function cofifi_option( $key ) {
 		'address_line_1' => '[Street address]',
 		'address_line_2' => '[City, postal code]',
 		'email'          => 'hello@cofifi.com',
+		'phone'          => '062 905 7677',
+		'instagram_url'  => 'https://www.instagram.com/cofifi_official/',
+		'tiktok_url'     => 'https://www.tiktok.com/@cofifi.roastery',
+		'facebook_url'   => '',
 		/*
 		 * The registered entity, as it reads on the Google Workspace billing
 		 * record. Deliberately NOT the brand styling: "COFiFi" is how the
@@ -125,6 +129,10 @@ function cofifi_customize_register( $wp_customize ) {
 		'address_line_1' => __( 'Address line 1', 'cofifi' ),
 		'address_line_2' => __( 'Address line 2', 'cofifi' ),
 		'email'          => __( 'Contact email', 'cofifi' ),
+		'phone'          => __( 'Contact phone', 'cofifi' ),
+		'instagram_url'  => __( 'Instagram link', 'cofifi' ),
+		'tiktok_url'     => __( 'TikTok link', 'cofifi' ),
+		'facebook_url'   => __( 'Facebook link (leave empty to hide)', 'cofifi' ),
 		'maintenance_line' => __( 'Launch line (shown on the holding page)', 'cofifi' ),
 		'legal_name'     => __( 'Registered name (footer copyright)', 'cofifi' ),
 		'utility_1'      => __( 'Utility bar — message 1', 'cofifi' ),
@@ -193,3 +201,38 @@ function cofifi_site_icon_fallback() {
 	);
 }
 add_action( 'wp_head', 'cofifi_site_icon_fallback', 100 );
+
+/**
+ * Point the social links in any menu at the Customizer values.
+ *
+ * The footer menus were provisioned with "#" placeholders, and provisioning
+ * never edits a menu that already exists. Matching on the label means the
+ * real links show up on every install without touching the database, and an
+ * item someone has deliberately pointed elsewhere in wp-admin is left alone.
+ *
+ * @param WP_Post[] $items Menu items.
+ * @return WP_Post[]
+ */
+function cofifi_social_menu_links( $items ) {
+	$map = array(
+		'instagram' => 'instagram_url',
+		'tiktok'    => 'tiktok_url',
+		'facebook'  => 'facebook_url',
+	);
+
+	foreach ( $items as $key => $item ) {
+		$label = strtolower( trim( wp_strip_all_tags( $item->title ) ) );
+		if ( ! isset( $map[ $label ] ) || ! in_array( $item->url, array( '', '#' ), true ) ) {
+			continue;
+		}
+		$url = cofifi_option( $map[ $label ] );
+		if ( $url ) {
+			$item->url = $url;
+		} else {
+			unset( $items[ $key ] );
+		}
+	}
+
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'cofifi_social_menu_links' );
