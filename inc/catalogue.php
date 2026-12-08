@@ -77,8 +77,19 @@ function cofifi_retired_skus() {
 	return array(
 		'COF-CBD-THC750-250', // No 750 mg bag on the new price list.
 		'RR-MK-THC500-150',   // Rasta Roast is not on the new price list.
-		'COF-OIL-30',         // The CBD oil is not on the new price list.
 	);
+}
+
+/**
+ * Every price the sample catalogue ever seeded, before the owners' price list.
+ *
+ * None of these is on the real list. A product still carrying one, with no
+ * `_cofifi_price` record, is a sample figure nobody replaced.
+ *
+ * @return string[]
+ */
+function cofifi_sample_prices() {
+	return array( '265.00', '395.00', '420.00', '545.00', '620.00' );
 }
 
 /**
@@ -299,7 +310,7 @@ function cofifi_catalogue() {
 		),
 	);
 
-	$catalogue = array_merge( $catalogue, cofifi_catalogue_cordials() );
+	$catalogue = array_merge( $catalogue, cofifi_catalogue_cordials(), cofifi_catalogue_oils() );
 
 	/**
 	 * Filter the seed catalogue.
@@ -359,6 +370,62 @@ function cofifi_catalogue_cordials() {
 	}
 
 	return $out;
+}
+
+/**
+ * The oils — added to the price list on 8 December 2026.
+ *
+ * PRICES ARE UNCONFIRMED. The list says CBD oil R450 and THC oil R750; a later
+ * message from the owners says "CBD is R350, THC is R500". The later figures are
+ * used until the owners say which pair is right.
+ *
+ * The CBD oil is the 150 mg / 30 ml Focus bottle already on the packaging and in
+ * the approved design. The THC oil has no photograph, no stated strength and an
+ * open question over whether the payment provider will accept it, so it is
+ * seeded as a DRAFT: it exists in wp-admin, ready to publish, but no customer
+ * can see or buy it until someone does that deliberately.
+ *
+ * @return array[]
+ */
+function cofifi_catalogue_oils() {
+	return array(
+		array(
+			'sku'        => 'COF-OIL-30',
+			'name'       => __( 'CBD Oil — Focus, 30 ml', 'cofifi' ),
+			'price'      => '350.00',
+			'image'      => 'oil-white.jpg',
+			'cats'       => array( 'cbd', 'cbd-oil' ),
+			'featured'   => false,
+			'weight'     => '0.05',
+			'short'      => __( 'CBD oil, 150 mg in 30 ml, with a graduated dropper. Contains less than 0.3% THC. Strictly 18+.', 'cofifi' ),
+			'long'       => __( "CBD oil in a 30 ml bottle, 150 mg a bottle, with a graduated dropper so a serving is a measurement rather than a squeeze.\n\nThe batch number is printed on the label, and the laboratory certificate is published against it.", 'cofifi' ),
+			'attributes' => array(
+				'CBD'   => __( '150 mg per bottle', 'cofifi' ),
+				'THC'   => __( 'Less than 0.3%', 'cofifi' ),
+				'Size'  => __( '30 ml', 'cofifi' ),
+				'Age'   => __( '18+', 'cofifi' ),
+				'Batch' => __( '[batch number]', 'cofifi' ),
+			),
+		),
+		array(
+			'sku'        => 'COF-THC-OIL-30',
+			'name'       => __( 'THC Oil, 30 ml', 'cofifi' ),
+			'price'      => '500.00',
+			'status'     => 'draft',
+			'image'      => 'oil-dropper.jpg',
+			'cats'       => array( 'thc' ),
+			'featured'   => false,
+			'weight'     => '0.05',
+			'short'      => __( 'THC oil, 30 ml, with a graduated dropper. Contains THC. Strictly 18+.', 'cofifi' ),
+			'long'       => __( "THC oil in a 30 ml bottle, with a graduated dropper.\n\nContains THC. Not for sale to anyone under 18. Edible cannabinoids can take up to two hours to be felt, so start with a small serving and wait before taking another. Do not drive or operate machinery after taking it.", 'cofifi' ),
+			'attributes' => array(
+				'THC'   => __( '[mg per bottle]', 'cofifi' ),
+				'Size'  => __( '30 ml', 'cofifi' ),
+				'Age'   => __( '18+', 'cofifi' ),
+				'Batch' => __( '[batch number]', 'cofifi' ),
+			),
+		),
+	);
 }
 
 /**
@@ -465,7 +532,14 @@ function cofifi_seed_products( $update_existing = true ) {
 
 		$product->set_name( $item['name'] );
 		$product->set_sku( $item['sku'] );
-		$product->set_status( 'publish' );
+		/*
+		 * A product seeded as a draft stays a draft until someone publishes it
+		 * by hand; after that the seeder must not pull it back down.
+		 */
+		$wanted_status = isset( $item['status'] ) ? $item['status'] : 'publish';
+		if ( $is_new || 'draft' !== $wanted_status ) {
+			$product->set_status( $wanted_status );
+		}
 		$product->set_catalog_visibility( 'visible' );
 		$product->set_short_description( $item['short'] );
 		$product->set_description( $item['long'] );
@@ -488,7 +562,17 @@ function cofifi_seed_products( $update_existing = true ) {
 		$seeded_price  = (string) get_post_meta( $product->get_id(), '_cofifi_price', true );
 		$current_price = (string) $product->get_regular_price();
 
-		if ( $is_new || '' === $current_price || $current_price === $seeded_price ) {
+		/*
+		 * A product still carrying a figure from the old sample catalogue has
+		 * not been priced by hand — it is ours to replace. This catches the
+		 * products the 7 December run skipped: it recorded the new price in
+		 * `_cofifi_price` without having set it, so they looked hand-edited.
+		 */
+		$still_sample = '' !== $current_price && in_array( (float) $current_price, array_map( 'floatval', cofifi_sample_prices() ), true );
+
+		$set_price = $is_new || '' === $current_price || $current_price === $seeded_price || $still_sample;
+
+		if ( $set_price ) {
 			if ( ! $is_new && $current_price !== $item['price'] ) {
 				++$counts['repriced'];
 			}
@@ -526,7 +610,11 @@ function cofifi_seed_products( $update_existing = true ) {
 		$product_id = $product->save();
 
 		update_post_meta( $product_id, '_cofifi_seeded', '1' );
-		update_post_meta( $product_id, '_cofifi_price', $item['price'] );
+		// Record the price only when we set it, or a hand-set price would be
+		// mistaken for ours on the next run.
+		if ( $set_price ) {
+			update_post_meta( $product_id, '_cofifi_price', $item['price'] );
+		}
 
 		$attachment_id = cofifi_sideload_theme_image( $item['image'], $product_id );
 		if ( $attachment_id ) {

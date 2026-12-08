@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COFIFI_BOOTSTRAP', 8 );
+define( 'COFIFI_BOOTSTRAP', 11 );
 
 /**
  * Run any bootstrap steps this install has not reached yet.
@@ -114,10 +114,15 @@ function cofifi_bootstrap_brand() {
 		update_option( 'blogname', 'COFiFi' );
 	}
 
-	$stale_email = array( '[hello@cofifi.co]', '[hello@cofifi.com]', 'hello@cofifi.co' );
+	// The owners gave fifi@cofifi.com as the shop's address on 7 December.
+	$stale_email = array( '[hello@cofifi.co]', '[hello@cofifi.com]', 'hello@cofifi.co', 'hello@cofifi.com' );
 
 	if ( in_array( get_theme_mod( 'cofifi_email' ), $stale_email, true ) ) {
-		set_theme_mod( 'cofifi_email', 'hello@cofifi.com' );
+		set_theme_mod( 'cofifi_email', 'fifi@cofifi.com' );
+	}
+
+	if ( in_array( get_theme_mod( 'cofifi_maintenance_line' ), array( 'Opening [soon].' ), true ) ) {
+		set_theme_mod( 'cofifi_maintenance_line', 'Opening soon.' );
 	}
 
 	if ( ! get_theme_mod( 'cofifi_legal_name' ) ) {

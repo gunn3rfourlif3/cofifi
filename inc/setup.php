@@ -84,7 +84,7 @@ function cofifi_option( $key ) {
 		'free_delivery'  => '[R950]',
 		'address_line_1' => '[Street address]',
 		'address_line_2' => '[City, postal code]',
-		'email'          => 'hello@cofifi.com',
+		'email'          => 'fifi@cofifi.com',
 		'phone'          => '062 905 7677',
 		'instagram_url'  => 'https://www.instagram.com/cofifi_official/',
 		'tiktok_url'     => 'https://www.tiktok.com/@cofifi.roastery',
@@ -96,7 +96,7 @@ function cofifi_option( $key ) {
 		 * "fix" the capitals here — change it only against the registration.
 		 */
 		'legal_name'     => 'CoFiFi Roastery',
-		'maintenance_line' => __( 'Opening [soon].', 'cofifi' ),
+		'maintenance_line' => __( 'Opening soon.', 'cofifi' ),
 		'utility_1'      => __( 'Roasted by women, the traditional way', 'cofifi' ),
 		'utility_2'      => __( 'Cannabis range — strictly 18+', 'cofifi' ),
 	);

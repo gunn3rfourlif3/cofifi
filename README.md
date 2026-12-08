@@ -11,7 +11,7 @@ This repository is the **theme only**. WordPress core, `wp-config.php`, uploads 
 | Domain | **cofifi.com** | Registered through Google Workspace; DNS is managed there |
 | Brand, as written | **COFiFi** | Matches the logo and the bags. Used in every heading, product name and paragraph |
 | Registered name | **CoFiFi Roastery** | As it reads on the Workspace billing record. The footer copyright uses this, **not** the brand styling — it is a legal name, transcribed, not set |
-| Contact | **hello@cofifi.com** | Customizer → COFiFi details |
+| Contact | **fifi@cofifi.com** | Customizer → COFiFi details |
 | Local dev | `http://localhost/cofifi` | Files stay in `htdocs\development\cofifi`; an Apache alias joins the two |
 
 `CoFiFi Roastery` in the footer is not a typo. If the registration actually reads something else,
