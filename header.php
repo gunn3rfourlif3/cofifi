@@ -25,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
 		<span><?php echo esc_html( cofifi_option( 'utility_1' ) ); ?></span>
 		<span class="utility__sep" aria-hidden="true">/</span>
 		<span><?php echo esc_html( cofifi_option( 'utility_2' ) ); ?></span>
+		<span class="utility__sep" aria-hidden="true">/</span>
+		<span><?php esc_html_e( 'Delivery based on size of package', 'cofifi' ); ?></span>
 	</div>
 </div>
 
