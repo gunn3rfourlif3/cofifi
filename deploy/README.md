@@ -184,7 +184,7 @@ Set what the holding page says in **Customize → COFiFi details → Launch line
 ```
 
 Before opening, walk the shop signed out through the preview link and check what
-is still placeholder: prices, `[batch number]`, `[R950]`, the address lines. And
+is still placeholder: prices, `[batch number]`, the address lines. And
 read **CBD compliance** in the theme README — the THC notices are in place, but
 nothing has been through a lawyer.
 

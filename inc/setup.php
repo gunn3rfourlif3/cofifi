@@ -81,7 +81,6 @@ add_action( 'after_setup_theme', 'cofifi_content_width', 0 );
  */
 function cofifi_option( $key ) {
 	$defaults = array(
-		'free_delivery'  => '[R950]',
 		'address_line_1' => '[Street address]',
 		'address_line_2' => '[City, postal code]',
 		'email'          => 'fifi@cofifi.com',
@@ -125,7 +124,6 @@ function cofifi_customize_register( $wp_customize ) {
 	) );
 
 	$fields = array(
-		'free_delivery'  => __( 'Free delivery threshold', 'cofifi' ),
 		'address_line_1' => __( 'Address line 1', 'cofifi' ),
 		'address_line_2' => __( 'Address line 2', 'cofifi' ),
 		'email'          => __( 'Contact email', 'cofifi' ),

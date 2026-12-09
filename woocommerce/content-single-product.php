@@ -53,15 +53,6 @@ $is_cbd = has_term( array( 'cbd', 'cbd-oil', 'cbd-plus' ), 'product_cat', $produ
 				<?php cofifi_icon( 'check', 14 ); ?>
 				<span><?php esc_html_e( 'Roasted Thursdays — order by Wednesday noon to make this week’s batch', 'cofifi' ); ?></span>
 			</li>
-			<li>
-				<?php cofifi_icon( 'check', 14 ); ?>
-				<span>
-					<?php
-					/* translators: %s: order value. */
-					printf( esc_html__( 'Free delivery over %s · 2–4 working days', 'cofifi' ), esc_html( cofifi_option( 'free_delivery' ) ) );
-					?>
-				</span>
-			</li>
 		</ul>
 
 		<div class="accordion">

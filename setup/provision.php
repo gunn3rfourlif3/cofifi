@@ -76,7 +76,6 @@ if ( 'cofifi' !== get_option( 'stylesheet' ) ) {
  * miss on the page. Replace them in Appearance → Customize → COFiFi details.
  */
 $mods = array(
-	'cofifi_free_delivery'  => '[R950]',
 	'cofifi_address_line_1' => '[Street address]',
 	'cofifi_address_line_2' => '[City, postal code]',
 	'cofifi_email'          => 'fifi@cofifi.com',
