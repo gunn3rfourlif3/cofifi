@@ -200,3 +200,72 @@
 		if (e.key === 'ArrowRight') { step(1); }
 	});
 }());
+
+/* ----------------------------------------------------------------------
+ * Age gate (18+). The links work without JS; this answers in place so the
+ * page does not reload, and keeps focus inside the overlay while it is up.
+ * -------------------------------------------------------------------- */
+(function () {
+	'use strict';
+
+	var gate = document.getElementById('age-gate');
+	if (!gate) { return; }
+
+	var root = document.documentElement;
+	var name = gate.getAttribute('data-cookie');
+
+	// A cached page may carry the overlay for someone who already answered.
+	if (root.classList.contains('age-ok')) {
+		gate.parentNode.removeChild(gate);
+		return;
+	}
+
+	root.classList.add('age-gate-open');
+
+	var siblings = Array.prototype.filter.call(document.body.children, function (el) {
+		return el !== gate && el.tagName !== 'SCRIPT';
+	});
+	siblings.forEach(function (el) { el.inert = true; });
+
+	function focusFirst() {
+		var target = gate.querySelector(gate.classList.contains('is-refused') ? '.age-gate__refused a' : '[data-age="yes"]');
+		if (target) { target.focus(); }
+	}
+	focusFirst();
+
+	function accept() {
+		var days = parseInt(gate.getAttribute('data-days'), 10) || 30;
+		var cookie = name + '=1; max-age=' + (days * 86400) + '; path=' + gate.getAttribute('data-path') + '; SameSite=Lax';
+		if (gate.getAttribute('data-secure') === '1') { cookie += '; Secure'; }
+		document.cookie = cookie;
+
+		root.classList.remove('age-gate-open');
+		root.classList.add('age-ok');
+		siblings.forEach(function (el) { el.inert = false; });
+		gate.parentNode.removeChild(gate);
+	}
+
+	gate.addEventListener('click', function (e) {
+		var link = e.target.closest('[data-age]');
+		if (!link) { return; }
+		e.preventDefault();
+
+		var answer = link.getAttribute('data-age');
+		if (answer === 'yes') { accept(); return; }
+		gate.classList.toggle('is-refused', answer === 'no');
+		focusFirst();
+	});
+
+	// Keep Tab inside the dialog.
+	gate.addEventListener('keydown', function (e) {
+		if (e.key !== 'Tab') { return; }
+		var items = Array.prototype.filter.call(gate.querySelectorAll('a[href]'), function (a) {
+			return a.offsetParent !== null;
+		});
+		if (!items.length) { return; }
+		var first = items[0];
+		var last = items[items.length - 1];
+		if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+		else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+	});
+}());

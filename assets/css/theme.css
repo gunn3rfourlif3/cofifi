@@ -1640,3 +1640,93 @@ body.lb-open { overflow: hidden; }
 @media (max-width: 560px) {
 	.maint__form { width: 100%; }
 }
+
+/* --------------------------------------------------------------------------
+   Age gate (18+) — inc/age-gate.php
+   -------------------------------------------------------------------------- */
+
+.age-gate {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: grid;
+	place-items: center;
+	padding: var(--gutter);
+	overflow-y: auto;
+	background: var(--ink);
+	color: var(--bone);
+}
+.age-ok .age-gate { display: none; }
+html.age-gate-open,
+html.age-gate-open body { overflow: hidden; }
+
+.age-gate__glow {
+	width: min(900px, 140vw);
+	aspect-ratio: 1;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.age-gate__panel {
+	position: relative;
+	width: 100%;
+	max-width: 560px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: clamp(28px, 4vw, 44px);
+	text-align: center;
+}
+
+.age-gate__logo { width: auto; height: clamp(72px, 9vw, 104px); }
+
+.age-gate__ask,
+.age-gate__refused {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 18px;
+}
+.age-gate__refused { display: none; }
+.age-gate.is-refused .age-gate__ask { display: none; }
+.age-gate.is-refused .age-gate__refused { display: flex; }
+
+.age-gate__title {
+	font-family: var(--font-display);
+	font-weight: 300;
+	font-size: clamp(38px, 5vw, 58px);
+	line-height: 1.04;
+	letter-spacing: -0.5px;
+	color: var(--bone);
+	margin: 0;
+}
+
+.age-gate__desc {
+	font-size: clamp(15px, 1.15vw, 16.5px);
+	line-height: 1.8;
+	color: var(--bone-2);
+	max-width: 44ch;
+	margin: 0;
+}
+
+.age-gate__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 14px;
+	margin-top: 10px;
+}
+
+.age-gate .legal { max-width: 46ch; margin: 6px 0 0; }
+.age-gate .legal a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.age-gate .legal a:hover { color: var(--bone); }
+
+@media (max-width: 480px) {
+	.age-gate__actions { flex-direction: column; width: 100%; }
+	.age-gate__actions .btn { width: 100%; }
+}
+
+/* Checkout: the age confirmation sits above Place order. */
+.wc-block-checkout__additional-fields .wc-block-components-checkbox,
+.cofifi-age-confirm { margin-top: 8px; }
