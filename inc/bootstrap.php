@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COFIFI_BOOTSTRAP', 11 );
+define( 'COFIFI_BOOTSTRAP', 12 );
 
 /**
  * Run any bootstrap steps this install has not reached yet.
@@ -34,6 +34,7 @@ function cofifi_bootstrap() {
 	cofifi_bootstrap_catalogue();
 	cofifi_bootstrap_retire_thc_claim();
 	cofifi_bootstrap_footer_shop_menu();
+	cofifi_bootstrap_checkout();
 }
 
 /**
@@ -196,6 +197,63 @@ function cofifi_bootstrap_retire_thc_claim() {
 
 	if ( in_array( get_theme_mod( 'cofifi_utility_2' ), $stale, true ) ) {
 		set_theme_mod( 'cofifi_utility_2', __( 'Cannabis range — strictly 18+', 'cofifi' ) );
+	}
+}
+/**
+ * Payments and delivery, as the owners set them on 7 December 2026.
+ *
+ *  - PayFast, on their existing merchant account. That is a plugin plus the
+ *    merchant ID and key, which only the owners can enter, so it is not done here.
+ *  - Manual EFT as well, with the order held until the money clears. That is
+ *    WooCommerce's own "Direct bank transfer": it puts the order on hold and
+ *    leaves stock reserved until someone marks it paid.
+ *  - Flat-rate delivery, one zone for South Africa.
+ *
+ * Both only ever fill in what has never been set. A gateway someone has opened
+ * and saved in wp-admin, or any shipping zone at all, means the shop has
+ * started on this itself, and it is left alone.
+ *
+ * The flat rate is created DISABLED because no figure was given. An enabled
+ * flat rate with no cost is free delivery, which nobody asked for. Enter the
+ * cost under WooCommerce → Settings → Shipping and switch it on.
+ */
+function cofifi_bootstrap_checkout() {
+	if ( ! class_exists( 'WC_Shipping_Zones' ) ) {
+		return;
+	}
+
+	if ( false === get_option( 'woocommerce_bacs_settings', false ) ) {
+		update_option( 'woocommerce_bacs_settings', array(
+			'enabled'      => 'yes',
+			'title'        => __( 'EFT (bank transfer)', 'cofifi' ),
+			'description'  => __( 'Pay by EFT into our bank account, using your order number as the reference. Your order is held until the payment clears, then we send it.', 'cofifi' ),
+			'instructions' => __( 'Use your order number as the payment reference. Your order is held until the payment clears in our account, then we send it.', 'cofifi' ),
+		) );
+	}
+
+	if ( WC_Shipping_Zones::get_zones() ) {
+		return;
+	}
+
+	$zone = new WC_Shipping_Zone();
+	$zone->set_zone_name( __( 'South Africa', 'cofifi' ) );
+	$zone->set_zone_order( 0 );
+	$zone->add_location( 'ZA', 'country' );
+	$zone->save();
+
+	$instance_id = $zone->add_shipping_method( 'flat_rate' );
+
+	if ( $instance_id ) {
+		update_option( 'woocommerce_flat_rate_' . $instance_id . '_settings', array(
+			'title'      => __( 'Flat-rate delivery', 'cofifi' ),
+			'tax_status' => 'none',
+			'cost'       => '',
+		) );
+
+		global $wpdb;
+		// add_shipping_method() always enables; there is no API to add one switched off.
+		$wpdb->update( $wpdb->prefix . 'woocommerce_shipping_zone_methods', array( 'is_enabled' => 0 ), array( 'instance_id' => $instance_id ) );
+		WC_Cache_Helper::get_transient_version( 'shipping', true );
 	}
 }
 add_action( 'init', 'cofifi_bootstrap', 20 );
