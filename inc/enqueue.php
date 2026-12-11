@@ -46,6 +46,30 @@ function cofifi_enqueue_assets() {
 		true
 	);
 
+	// Animated add-to-bag (shop cards and simple product pages).
+	if ( class_exists( 'WC_AJAX' ) ) {
+		$bag = COFIFI_DIR . '/assets/js/add-to-bag.js';
+		wp_enqueue_script(
+			'cofifi-bag',
+			COFIFI_URI . '/assets/js/add-to-bag.js',
+			array(),
+			file_exists( $bag ) ? filemtime( $bag ) : COFIFI_VERSION,
+			true
+		);
+		wp_localize_script( 'cofifi-bag', 'cofifiBag', array(
+			'ajaxUrl' => WC_AJAX::get_endpoint( '%%endpoint%%' ),
+			'cartUrl' => wc_get_cart_url(),
+			'i18n'    => array(
+				'adding'     => __( 'Adding', 'cofifi' ),
+				'added'      => __( 'Added', 'cofifi' ),
+				/* translators: %s: product name. */
+				'addedNamed' => __( '%s is in your bag.', 'cofifi' ),
+				'addedPlain' => __( 'Added to your bag.', 'cofifi' ),
+				'view'       => __( 'View bag', 'cofifi' ),
+			),
+		) );
+	}
+
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}

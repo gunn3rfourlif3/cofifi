@@ -224,4 +224,3 @@ html[data-theme="light"] .woocommerce div.product .stock.out-of-stock { color: #
 html[data-theme="light"] .woocommerce table.shop_table { background: var(--surface); }
 html[data-theme="light"] .woocommerce table.shop_table th { color: var(--muted); }
 html[data-theme="light"] .woocommerce-error { color: #7a2620; }
-html[data-theme="light"] .page-numbers.current { color: var(--teal); }
