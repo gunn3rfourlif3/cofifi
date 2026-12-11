@@ -29,6 +29,15 @@ function cofifi_enqueue_assets() {
 		file_exists( $css ) ? filemtime( $css ) : COFIFI_VERSION
 	);
 
+	// Light theme — only applies under <html data-theme="light">.
+	$light = COFIFI_DIR . '/assets/css/theme-light.css';
+	wp_enqueue_style(
+		'cofifi-light',
+		COFIFI_URI . '/assets/css/theme-light.css',
+		array( 'cofifi' ),
+		file_exists( $light ) ? filemtime( $light ) : COFIFI_VERSION
+	);
+
 	wp_enqueue_script(
 		'cofifi',
 		COFIFI_URI . '/assets/js/theme.js',

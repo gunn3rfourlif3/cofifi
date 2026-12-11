@@ -216,6 +216,7 @@ h1, h2, h3, h4 {
 .section--tight { padding-block: clamp(40px, 5vw, 72px); }
 .section--alt { background: var(--surface-alt); border-block: 1px solid var(--line-soft); }
 .section--cbd { background: var(--cbd-bg); border-block: 1px solid var(--line-cbd); }
+.cbd-copy { color: #8ca39d; }
 
 .grid { display: grid; gap: var(--grid-gap); }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

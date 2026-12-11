@@ -19,6 +19,7 @@ require_once COFIFI_DIR . '/inc/catalogue.php';
 require_once COFIFI_DIR . '/inc/bootstrap.php';
 require_once COFIFI_DIR . '/inc/maintenance.php';
 require_once COFIFI_DIR . '/inc/age-gate.php';
+require_once COFIFI_DIR . '/inc/theme-switch.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once COFIFI_DIR . '/inc/woocommerce.php';

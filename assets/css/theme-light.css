@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Cofifi — light theme. Loaded after theme.css.
+   Active when <html data-theme="light"> (set by the header switch, see
+   inc/theme-switch.php). Dark stays the default.
+   "Crisp": gallery-white page, true-black type, with deep bands (utility
+   bar, CBD band in the label's teal, THC band, footer) for rhythm.
+   Rule kept: coffee is ink-and-paper, CBD carries the teal.
+   ========================================================================== */
+
+/* ---- 1. Tones -------------------------------------------------------- */
+
+html[data-theme="light"] {
+	color-scheme: light;
+	--on-teal: #ffffff;
+	--teal: #1f6f63;
+	--teal-light: #268174;
+	--teal-muted: #3f6f66;
+	--logo-filter: brightness(0);
+}
+
+html[data-theme="light"] {
+	--ink: #fbfaf7;
+	--ink-deep: #f2f0eb;
+	--surface: #ffffff;
+	--surface-alt: #f3f1ec;
+	--cbd-bg: #e9f1ee;
+	--line: #e2ded6;
+	--line-soft: #ebe8e2;
+	--line-cbd: #bcd6cf;
+	--line-strong: #c9c4ba;
+	--bone: #121110;
+	--bone-2: #2c2a27;
+	--muted: #55524d;
+	--dim: #6c6862;
+	--faint: #77736c;
+	--paper-rgb: 251, 250, 247;
+}
+
+/* ---- 2. Deep bands inside the light page ---------------------------------
+   A band re-declares the dark tokens, so everything inside it reads as the
+   night version without extra rules. */
+
+html[data-theme="light"] .band-espresso,
+html[data-theme="light"] .rasta,
+html[data-theme="light"] .utility,
+html[data-theme="light"] .site-footer {
+	--ink: #17130f;
+	--ink-deep: #110e0b;
+	--surface: #1f1914;
+	--surface-alt: #17130f;
+	--line: #352c24;
+	--line-soft: #2a231c;
+	--line-strong: #4a3f35;
+	--bone: #f5f0e7;
+	--bone-2: #d9d0c3;
+	--muted: #b3a899;
+	--dim: #9a8f81;
+	--faint: #928778;
+	--teal: #5ebdaf;
+	--teal-light: #8ad3c7;
+	--teal-muted: #86aba3;
+	--on-teal: #0d0b09;
+	--logo-filter: none;
+	--paper-rgb: 23, 19, 15;
+	color: var(--bone);
+}
+
+/* The CBD band goes deep teal, the label's own colour */
+html[data-theme="light"] .section--cbd {
+	--cbd-bg: #0f2e2a;
+	--surface: #143832;
+	--line: #24504a;
+	--line-cbd: #2c5c55;
+	--line-strong: #3d6d66;
+	--bone: #f1f6f4;
+	--bone-2: #cfe0db;
+	--muted: #a6c2bb;
+	--dim: #8fb0a8;
+	--teal: #7fd3c5;
+	--teal-light: #a5e2d8;
+	--teal-muted: #8fc0b6;
+	--on-teal: #0b2420;
+	color: var(--bone);
+}
+
+/* ---- 3. Type: heavier on paper, so it doesn't look grey and thin -------- */
+
+html[data-theme="light"] body { font-weight: 400; }
+html[data-theme="light"] .t-hero { color: var(--bone); font-weight: 400; }
+html[data-theme="light"] .t-hero em { color: var(--bone-2); }
+html[data-theme="light"] .lede,
+html[data-theme="light"] .woocommerce-product-details__short-description { color: var(--bone-2); }
+html[data-theme="light"] .eyebrow { font-weight: 500; }
+html[data-theme="light"] .legal { color: var(--muted); }
+html[data-theme="light"] .grain { opacity: 0.1; mix-blend-mode: multiply; }
+html[data-theme="light"] .glow { display: none; }
+
+/* Logo: white knockout turned to ink on paper, kept white in deep bands */
+html[data-theme="light"] .brand img,
+html[data-theme="light"] .footer-brand img { filter: var(--logo-filter); }
+
+/* ---- 4. Buttons, pills, fields ------------------------------------------ */
+html[data-theme="light"] .btn--bone:hover { background: var(--bone-2); color: var(--ink); }
+html[data-theme="light"] .btn--teal,
+html[data-theme="light"] .btn--teal:hover,
+html[data-theme="light"] .btn--ghost:hover,
+html[data-theme="light"] .pill.is-active--teal,
+html[data-theme="light"] .badge,
+html[data-theme="light"] .single_add_to_cart_button,
+html[data-theme="light"] .single_add_to_cart_button:hover { color: var(--on-teal); }
+html[data-theme="light"] .badge--bone { color: var(--ink); }
+html[data-theme="light"] .btn--outline,
+html[data-theme="light"] .pill,
+html[data-theme="light"] .tag,
+html[data-theme="light"] .subscribe-form input[type="email"],
+html[data-theme="light"] .qty-field,
+html[data-theme="light"] .woocommerce .quantity .qty,
+html[data-theme="light"] select,
+html[data-theme="light"] input[type="text"],
+html[data-theme="light"] input[type="email"],
+html[data-theme="light"] input[type="number"] { border-color: var(--line-strong); }
+html[data-theme="light"] .btn--outline:hover { border-color: var(--bone); }
+html[data-theme="light"] .tag--teal { border-color: var(--line-cbd); color: var(--teal); }
+html[data-theme="light"] .tag--age { border-color: #c27a70; background: #f7e3de; color: #8a2a24; }
+html[data-theme="light"] .rasta .tag--age { border-color: #8a3a35; background: rgba(138, 58, 53, .22); color: #f0b6ae; }
+html[data-theme="light"] .qty-field button { color: var(--muted); }
+html[data-theme="light"] .section--cbd .cbd-copy { color: var(--bone-2); }
+
+/* ---- 5. Header ------------------------------------------------------------ */
+html[data-theme="light"] .utility { color: var(--muted); }
+html[data-theme="light"] .utility__sep { color: var(--line-strong); }
+html[data-theme="light"] .site-header { background: rgba(var(--paper-rgb), 0.95); }
+html[data-theme="light"] .nav a,
+html[data-theme="light"] .header-actions a { color: var(--bone-2); }
+html[data-theme="light"] .nav a:hover,
+html[data-theme="light"] .header-actions a:hover { color: var(--bone); }
+
+/* ---- 6. Hero: copy on clean paper, the photo shown whole ---------------- */
+html[data-theme="light"] .hero { background: var(--ink); }
+html[data-theme="light"] .hero__copy { text-shadow: none; }
+html[data-theme="light"] .trust { border-top-color: var(--line); }
+html[data-theme="light"] .trust__item span { color: var(--muted); }
+@media (min-width: 981px) {
+	html[data-theme="light"] .hero__photo { width: 52%; }
+	html[data-theme="light"] .hero__copy { width: min(600px, 44%); }
+	html[data-theme="light"] .t-hero { font-size: clamp(40px, 4.5vw, 66px); }
+	html[data-theme="light"] .hero__photo::after { background: none; }
+
+}
+@media (max-width: 980px) {
+	html[data-theme="light"] .hero__photo::after {
+		background: linear-gradient(0deg, var(--ink) 0%, rgba(var(--paper-rgb), 0) 28%);
+	}
+}
+
+/* ---- 7. Cards ------------------------------------------------------------- */
+html[data-theme="light"] .door { border-color: var(--line); }
+html[data-theme="light"] .door--cbd { border-color: var(--line-cbd); }
+html[data-theme="light"] .door__media::after { background: none; }
+html[data-theme="light"] .door__body { margin-top: 0; padding-top: clamp(24px, 2.6vw, 34px); }
+html[data-theme="light"] .door__body .eyebrow,
+html[data-theme="light"] .prod__meta { color: var(--muted); }
+html[data-theme="light"] .door--cbd .door__body .eyebrow,
+html[data-theme="light"] .prod--cbd .prod__meta { color: var(--teal); }
+html[data-theme="light"] .prod { box-shadow: 0 1px 0 rgba(0, 0, 0, .02); }
+html[data-theme="light"] .prod:hover { border-color: var(--line-strong); box-shadow: 0 14px 34px -18px rgba(40, 28, 18, .28); }
+html[data-theme="light"] .prod__media { background: var(--surface-alt); }
+html[data-theme="light"] .meter__head b { color: var(--bone-2); }
+html[data-theme="light"] .meter__track i { background: var(--line); }
+html[data-theme="light"] .value__n { color: var(--faint); }
+
+/* ---- 8. Split bands: photo meets its band with a short, clean fade ------- */
+html[data-theme="light"] .split--fade-left .split__media::after { background: linear-gradient(90deg, rgba(var(--paper-rgb), 0) 80%, rgba(var(--paper-rgb), 0.6) 100%); }
+html[data-theme="light"] .split--fade-right .split__media::after { background: linear-gradient(90deg, rgba(var(--paper-rgb), 0.6) 0%, rgba(var(--paper-rgb), 0) 20%); }
+
+/* ---- 9. Gallery: captions sit on the photo's dark veil, keep them light --- */
+html[data-theme="light"] .gal__cap,
+html[data-theme="light"] .gal__btn:hover + .gal__cap { color: #f3eee6; }
+html[data-theme="light"] .gal__zoom { color: #f4f2ed; }
+
+/* ---- 10. Woo -------------------------------------------------------------- */
+html[data-theme="light"] .accordion__btn { color: var(--bone-2); }
+html[data-theme="light"] .accordion__item.is-open .accordion__btn { color: var(--bone); }
+html[data-theme="light"] .woocommerce-tabs ul.tabs li a { color: var(--muted); }
+html[data-theme="light"] .woocommerce .stock.out-of-stock { color: #a2463a; }
+html[data-theme="light"] .woocommerce-error { border-color: #d9a9a0; background: #f8e9e5; }
+
+/* ---- 11. The switch ------------------------------------------------------- */
+.theme-toggle {
+	display: inline-grid;
+	place-items: center;
+	width: 40px; height: 40px;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	color: var(--bone-2);
+	transition: color .2s var(--ease), border-color .2s var(--ease), transform .4s var(--ease);
+}
+.theme-toggle:hover { color: var(--bone); border-color: var(--teal); }
+.theme-toggle:active { transform: rotate(-30deg); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .i-sun { display: none; }
+html[data-theme="light"] .theme-toggle .i-sun { display: block; }
+html[data-theme="light"] .theme-toggle .i-moon { display: none; }

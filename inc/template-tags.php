@@ -31,6 +31,8 @@ function cofifi_get_icon( $name, $size = 20, $class = '' ) {
 		'menu'     => '<path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.4"/>',
 		'clock'    => '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5.2l3.4 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
 		'external' => '<path d="M13 4h7v7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 4l-9 9" stroke="currentColor" stroke-width="1.4"/><path d="M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+		'moon'     => '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+		'sun'      => '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
 		// Trust marks.
 		'origin'   => '<path d="M12 21C6.5 17 4 13 4 9a8 8 0 0 1 16 0c0 4-2.5 8-8 12z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 21V8M12 12L8.5 9M12 14.5l3.5-3" fill="none" stroke="currentColor" stroke-width="1.2"/>',
 		'women'    => '<path d="M4.5 20c0-5 2.5-8 4.5-8.5-3-1.5-4-5-1.5-7.5S15 2.5 16 6c.8 2.8-1 4.8-3 5.5 2.6.9 4 3.5 4 8.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',

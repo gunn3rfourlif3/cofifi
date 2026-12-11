@@ -110,6 +110,30 @@
 	});
 
 	/* ----------------------------------------------------------------------
+	 * Light / dark switch. The choice is set before first paint by the
+	 * inline script in inc/theme-switch.php; this only flips and stores it.
+	 * -------------------------------------------------------------------- */
+	var root = document.documentElement;
+	var toggles = document.querySelectorAll('.theme-toggle');
+	function paintToggles() {
+		var light = root.getAttribute('data-theme') === 'light';
+		toggles.forEach(function (btn) {
+			btn.setAttribute('aria-pressed', light ? 'true' : 'false');
+			btn.setAttribute('aria-label', btn.getAttribute(light ? 'data-label-dark' : 'data-label-light'));
+			btn.setAttribute('title', btn.getAttribute('aria-label'));
+		});
+	}
+	toggles.forEach(function (btn) {
+		btn.addEventListener('click', function () {
+			var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+			root.setAttribute('data-theme', next);
+			try { localStorage.setItem('cofifi-theme', next); } catch (e) {}
+			paintToggles();
+		});
+	});
+	paintToggles();
+
+	/* ----------------------------------------------------------------------
 	 * Purchase mode (one-time vs standing order)
 	 * -------------------------------------------------------------------- */
 	document.querySelectorAll('.purchase-option').forEach(function (option) {

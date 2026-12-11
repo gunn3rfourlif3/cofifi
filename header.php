@@ -53,6 +53,8 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 
 		<div class="header-actions">
+			<?php cofifi_theme_toggle(); ?>
+
 			<a class="label" href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/' ) ); ?>">
 				<?php esc_html_e( 'Account', 'cofifi' ); ?>
 			</a>

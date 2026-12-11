@@ -38,7 +38,7 @@ if ( function_exists( 'get_term_link' ) ) {
 					<?php esc_html_e( 'One cup.', 'cofifi' ); ?><br>
 					<?php esc_html_e( 'No guesswork.', 'cofifi' ); ?>
 				</h2>
-				<p class="body-muted" style="max-width:46ch;color:#8ca39d">
+				<p class="body-muted cbd-copy" style="max-width:46ch">
 					<?php esc_html_e( 'Our Ethiopian roast infused with CBD, in a 10 gram single-use drip bag — 30 mg a bag, printed on the bag, so a serving is a measurement rather than a scoop. Sit it on your cup, pour hot water through it, throw the bag away. Also sold as a 250 gram bag.', 'cofifi' ); ?>
 				</p>
 				<div class="row gap-12" style="flex-wrap:wrap">
