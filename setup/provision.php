@@ -76,8 +76,8 @@ if ( 'cofifi' !== get_option( 'stylesheet' ) ) {
  * miss on the page. Replace them in Appearance → Customize → COFiFi details.
  */
 $mods = array(
-	'cofifi_address_line_1' => '[Street address]',
-	'cofifi_address_line_2' => '[City, postal code]',
+	'cofifi_address_line_1' => '',
+	'cofifi_address_line_2' => '',
 	'cofifi_email'          => 'fifi@cofifi.com',
 	'cofifi_legal_name'     => 'CoFiFi Roastery',
 	'cofifi_utility_1'      => 'Roasted by women, the traditional way',

@@ -81,8 +81,8 @@ add_action( 'after_setup_theme', 'cofifi_content_width', 0 );
  */
 function cofifi_option( $key ) {
 	$defaults = array(
-		'address_line_1' => '[Street address]',
-		'address_line_2' => '[City, postal code]',
+		'address_line_1' => '',
+		'address_line_2' => '',
 		'email'          => 'fifi@cofifi.com',
 		'phone'          => '062 905 7677',
 		'instagram_url'  => 'https://www.instagram.com/cofifi_official/',

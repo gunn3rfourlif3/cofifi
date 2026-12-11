@@ -15,11 +15,25 @@ defined( 'ABSPATH' ) || exit;
 				<img src="<?php echo esc_url( cofifi_img( 'logo-white.png' ) ); ?>"
 				     alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
 				     width="296" height="241" loading="lazy">
+				<?php
+				// No street address is shown for now (owner's call, 11 Dec 2026).
+				// An address set later in the Customizer still prints; the old
+				// "[Street address]"-style placeholders never do.
+				$cofifi_contact = array_filter(
+					array(
+						cofifi_option( 'address_line_1' ),
+						cofifi_option( 'address_line_2' ),
+						cofifi_option( 'email' ),
+						cofifi_option( 'phone' ),
+					),
+					function ( $line ) {
+						$line = trim( (string) $line );
+						return '' !== $line && '[' !== $line[0];
+					}
+				);
+				?>
 				<p class="small" style="color:var(--dim)">
-					<?php echo esc_html( cofifi_option( 'address_line_1' ) ); ?><br>
-					<?php echo esc_html( cofifi_option( 'address_line_2' ) ); ?><br>
-					<?php echo esc_html( cofifi_option( 'email' ) ); ?><br>
-					<?php echo esc_html( cofifi_option( 'phone' ) ); ?>
+					<?php echo implode( '<br>', array_map( 'esc_html', $cofifi_contact ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each line escaped above. ?>
 				</p>
 			</div>
 
