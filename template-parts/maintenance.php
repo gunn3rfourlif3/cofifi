@@ -25,10 +25,7 @@ $action = apply_filters( 'cofifi_newsletter_action', '' );
 	<meta name="robots" content="noindex, nofollow">
 	<title><?php echo esc_html( sprintf( /* translators: %s: site name. */ __( '%s — opening soon', 'cofifi' ), get_bloginfo( 'name' ) ) ); ?></title>
 
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="preload" href="<?php echo esc_url( COFIFI_URI . '/assets/fonts/Amulya-Variable.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
 	<link rel="stylesheet" href="<?php echo esc_url( COFIFI_URI . '/assets/css/theme.css?v=' . ( file_exists( $css ) ? filemtime( $css ) : COFIFI_VERSION ) ); ?>">
 	<?php wp_site_icon(); ?>
 	<?php cofifi_site_icon_fallback(); ?>

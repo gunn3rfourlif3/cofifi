@@ -86,8 +86,8 @@ html[data-theme="light"] .section--cbd {
 /* ---- 3. Type: heavier on paper, so it doesn't look grey and thin -------- */
 
 html[data-theme="light"] body { font-weight: 400; }
-html[data-theme="light"] .t-hero { color: var(--bone); font-weight: 400; }
-html[data-theme="light"] .t-hero em { color: var(--bone-2); }
+html[data-theme="light"] .t-hero { color: var(--bone); }
+html[data-theme="light"] .t-hero em { color: var(--teal); }
 html[data-theme="light"] .lede,
 html[data-theme="light"] .woocommerce-product-details__short-description { color: var(--bone-2); }
 html[data-theme="light"] .eyebrow { font-weight: 500; }
@@ -144,7 +144,7 @@ html[data-theme="light"] .trust__item span { color: var(--muted); }
 @media (min-width: 981px) {
 	html[data-theme="light"] .hero__photo { width: 52%; }
 	html[data-theme="light"] .hero__copy { width: min(600px, 44%); }
-	html[data-theme="light"] .t-hero { font-size: clamp(40px, 4.5vw, 66px); }
+	html[data-theme="light"] .t-hero { font-size: clamp(34px, 3.9vw, 56px); }
 	html[data-theme="light"] .hero__photo::after { background: none; }
 
 }

@@ -7,8 +7,8 @@
 
 /* --------------------------------------------------------------------------
    1. Fonts
-   Amulya is self-hosted (brand font). Cormorant Garamond is enqueued from
-   Google Fonts in inc/enqueue.php.
+   Amulya is self-hosted (brand font) and is also the display face:
+   headings, titles and prices use it at weight 500 (see "Type: all sans").
    -------------------------------------------------------------------------- */
 
 @font-face {
@@ -50,7 +50,7 @@
 	--teal-muted: #6e8e87;
 
 	/* Type */
-	--font-display: "Cormorant Garamond", "Cormorant", Didot, "Hoefler Text", Garamond, Georgia, serif;
+	--font-display: var(--font-body); /* all sans since Dec 2026; was Cormorant Garamond */
 	--font-body: "Amulya", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
 
 	/* Rhythm */
@@ -1313,9 +1313,9 @@ body.nav-open { overflow: hidden; }
 	background: transparent;
 	color: var(--bone-2);
 	font-family: var(--font-display);
-	font-size: 20px;
+	font-size: 15px;
+	font-weight: 500;
 	line-height: 1;
-	padding-bottom: 2px;
 	transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
 }
 .woocommerce nav.woocommerce-pagination ul li > a.page-numbers:hover,
@@ -1365,7 +1365,7 @@ body.nav-open { overflow: hidden; }
 .navigation.pagination .nav-links > .next:hover { background: var(--teal); border-color: var(--teal); color: var(--ink); }
 @media (max-width: 480px) {
 	.woocommerce nav.woocommerce-pagination ul li > .page-numbers,
-	.navigation.pagination .nav-links > .page-numbers { min-width: 40px; height: 40px; padding: 0 10px; font-size: 18px; }
+	.navigation.pagination .nav-links > .page-numbers { min-width: 40px; height: 40px; padding: 0 10px; font-size: 14px; }
 	.woocommerce nav.woocommerce-pagination ul li > .page-numbers.prev,
 	.woocommerce nav.woocommerce-pagination ul li > .page-numbers.next { padding: 0 14px; }
 }
@@ -1932,3 +1932,43 @@ html.age-gate-open body { overflow: hidden; }
 	.cart-link.is-catching .icon,
 	.cart-link.is-catching .cart-link__count { animation: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Type: all sans (Dec 2026). Headings, titles and prices use Amulya 500 —
+   the face of the cart total — in place of Cormorant Garamond. The display
+   token points at the body face (see :root), so this block only sets
+   weight, tracking and the smaller sizes a sans needs next to a serif.
+   -------------------------------------------------------------------------- */
+
+h1, h2, h3, h4,
+.display,
+.t-hero,
+.t-section,
+.t-sub,
+.t-card,
+.t-mini,
+.price,
+.value__n,
+.woocommerce-Price-amount {
+	font-family: var(--font-display);
+	font-weight: 500;
+	letter-spacing: -0.025em;
+}
+.t-hero { font-size: clamp(34px, 4.3vw, 60px); line-height: 1.08; letter-spacing: -0.035em; }
+.t-hero em { font-style: normal; font-weight: 500; color: var(--teal); }
+.t-section { font-size: clamp(28px, 3.3vw, 46px); line-height: 1.08; }
+.t-sub { font-size: clamp(24px, 2.5vw, 36px); line-height: 1.1; }
+.t-card { font-size: clamp(19px, 1.7vw, 25px); line-height: 1.2; }
+.t-mini { font-size: clamp(18px, 1.6vw, 23px); }
+.price { font-size: clamp(18px, 1.55vw, 22px); }
+.summary .price { font-size: clamp(22px, 2vw, 28px); }
+.value__n { font-size: 26px; }
+.product_title { font-size: clamp(28px, 3vw, 44px); line-height: 1.1; }
+.related > h2,
+.up-sells > h2,
+.cross-sells > h2,
+.entry-content h2 { font-size: clamp(24px, 2.4vw, 34px); }
+.entry-content h3 { font-size: clamp(20px, 1.9vw, 26px); }
+.nav-drawer a { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
+.woocommerce div.product .summary p.price,
+.woocommerce div.product .summary span.price { font-size: clamp(22px, 2vw, 28px); font-weight: 500; }
