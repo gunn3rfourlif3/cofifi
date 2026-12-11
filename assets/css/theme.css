@@ -948,6 +948,10 @@ body.nav-open { overflow: hidden; }
 	font-size: 14px;
 }
 .woocommerce-error { border-color: #5a2f2f; background: #150e0e; }
+.woocommerce-message,
+.woocommerce-info { position: relative; padding-left: 3em; border-top-width: 1px; }
+.woocommerce-message::before,
+.woocommerce-info::before { color: var(--teal); top: 1.05em; left: 1.25em; }
 
 /* --------------------------------------------------------------------------
    12. Editor / content defaults
@@ -1699,3 +1703,25 @@ html.age-gate-open body { overflow: hidden; }
 /* Checkout: the age confirmation sits above Place order. */
 .wc-block-checkout__additional-fields .wc-block-components-checkbox,
 .cofifi-age-confirm { margin-top: 8px; }
+
+/* --- Woo block cart / checkout: brand the primary buttons ---------------
+   The blocks ship Woo's own grey (#32373c). Match the add-to-bag button. */
+.wc-block-components-button:not(.is-link):not(.wc-block-components-button--text),
+.wc-block-cart__submit-button,
+.wc-block-components-checkout-place-order-button {
+	background: var(--teal);
+	border: 0;
+	border-radius: 0;
+	color: var(--ink);
+	font-family: var(--font-body);
+	font-weight: 500;
+	font-size: 12.5px;
+	letter-spacing: 2.4px;
+	text-transform: uppercase;
+	text-decoration: none;
+	min-height: 54px;
+}
+.wc-block-components-button:not(.is-link):not(.wc-block-components-button--text):hover,
+.wc-block-cart__submit-button:hover,
+.wc-block-components-checkout-place-order-button:hover { background: var(--teal-light); color: var(--ink); }
+.wc-block-components-button__text { text-decoration: none; }

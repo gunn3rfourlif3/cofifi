@@ -97,7 +97,8 @@ html[data-theme="light"] .glow { display: none; }
 
 /* Logo: white knockout turned to ink on paper, kept white in deep bands */
 html[data-theme="light"] .brand img,
-html[data-theme="light"] .footer-brand img { filter: var(--logo-filter); }
+html[data-theme="light"] .footer-brand img,
+html[data-theme="light"] .age-gate__logo { filter: var(--logo-filter); }
 
 /* ---- 4. Buttons, pills, fields ------------------------------------------ */
 html[data-theme="light"] .btn--bone:hover { background: var(--bone-2); color: var(--ink); }
@@ -201,3 +202,26 @@ html[data-theme="light"] .woocommerce-error { border-color: #d9a9a0; background:
 .theme-toggle .i-sun { display: none; }
 html[data-theme="light"] .theme-toggle .i-sun { display: block; }
 html[data-theme="light"] .theme-toggle .i-moon { display: none; }
+
+/* ---- 12. Forms, cart, checkout, account ----------------------------------- */
+html[data-theme="light"] .woocommerce form .form-row input.input-text,
+html[data-theme="light"] .woocommerce form .form-row textarea,
+html[data-theme="light"] .woocommerce form .form-row select,
+html[data-theme="light"] .woocommerce-ordering select,
+html[data-theme="light"] .variations select,
+html[data-theme="light"] .cart .quantity input.qty,
+html[data-theme="light"] .purchase-option,
+html[data-theme="light"] .search-form input[type="search"],
+html[data-theme="light"] .searchform input[type="text"],
+html[data-theme="light"] textarea { border-color: var(--line-strong) !important; background-color: var(--surface); }
+html[data-theme="light"] .purchase-option__radio { border-color: var(--line-strong); }
+html[data-theme="light"] .woocommerce form .form-row label,
+html[data-theme="light"] .variations th label { color: var(--muted); }
+html[data-theme="light"] .woocommerce a.button.alt.disabled,
+html[data-theme="light"] .woocommerce button.button.alt.disabled,
+html[data-theme="light"] .woocommerce button.button.alt:disabled { background-color: var(--line); border-color: var(--line); color: var(--dim); }
+html[data-theme="light"] .woocommerce div.product .stock.out-of-stock { color: #a2463a; }
+html[data-theme="light"] .woocommerce table.shop_table { background: var(--surface); }
+html[data-theme="light"] .woocommerce table.shop_table th { color: var(--muted); }
+html[data-theme="light"] .woocommerce-error { color: #7a2620; }
+html[data-theme="light"] .page-numbers.current { color: var(--teal); }
