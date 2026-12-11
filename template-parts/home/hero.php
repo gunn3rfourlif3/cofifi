@@ -1,6 +1,7 @@
 <?php
 /**
- * Homepage hero — packshot led.
+ * Homepage hero — lifestyle photo of the coffee bag on the table, copy on the
+ * dark side. The photo sits right on desktop and stacks above the copy on phones.
  *
  * @package Cofifi
  */
@@ -18,6 +19,16 @@ $trust = array(
 <section class="hero">
 	<div class="glow glow--amber hero__glow-a" aria-hidden="true"></div>
 	<div class="glow glow--teal hero__glow-b" aria-hidden="true"></div>
+
+	<div class="hero__photo">
+		<img class="hero__photo-img"
+		     src="<?php echo esc_url( cofifi_img( 'hero-coffee-table.webp' ) ); ?>"
+		     srcset="<?php echo esc_url( cofifi_img( 'hero-coffee-table-800.webp' ) ); ?> 800w, <?php echo esc_url( cofifi_img( 'hero-coffee-table.webp' ) ); ?> 1280w"
+		     sizes="(max-width: 980px) 100vw, 62vw"
+		     alt="<?php esc_attr_e( 'A bag of COFiFi Coffee, 100% Ethiopian, on a wooden table with roasted beans, a woven basket and a cup of coffee', 'cofifi' ); ?>"
+		     width="1280" height="852" fetchpriority="high">
+	</div>
+
 	<div class="grain" aria-hidden="true"></div>
 
 	<div class="wrap hero__inner">
@@ -52,24 +63,6 @@ $trust = array(
 					</li>
 				<?php endforeach; ?>
 			</ul>
-		</div>
-
-		<div class="packshot">
-			<span class="packshot__ring packshot__ring--lg" aria-hidden="true"></span>
-			<span class="packshot__ring packshot__ring--sm" aria-hidden="true"></span>
-
-			<img class="packshot__img"
-			     src="<?php echo esc_url( cofifi_img( 'pack-hero.webp' ) ); ?>"
-			     alt="<?php esc_attr_e( 'COFiFi Coffee — 250 g, 100% Ethiopian', 'cofifi' ); ?>"
-			     width="1000" height="1603" fetchpriority="high">
-
-			<span class="packshot__floor" aria-hidden="true"></span>
-
-			<img class="packshot__reflection"
-			     src="<?php echo esc_url( cofifi_img( 'pack-hero.webp' ) ); ?>"
-			     alt="" aria-hidden="true" width="1000" height="1603" loading="lazy">
-
-			<p class="packshot__caption"><?php esc_html_e( '250 g · Roasted to order', 'cofifi' ); ?></p>
 		</div>
 	</div>
 </section>
