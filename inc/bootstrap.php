@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COFIFI_BOOTSTRAP', 13 );
+define( 'COFIFI_BOOTSTRAP', 14 );
 
 /**
  * Run any bootstrap steps this install has not reached yet.
@@ -35,6 +35,7 @@ function cofifi_bootstrap() {
 	cofifi_bootstrap_retire_thc_claim();
 	cofifi_bootstrap_footer_shop_menu();
 	cofifi_bootstrap_checkout();
+	cofifi_bootstrap_dedupe_menu( 'primary' );
 }
 
 /**
@@ -308,9 +309,16 @@ function cofifi_bootstrap_menu_item( $location, $label, $page_id ) {
 	$menu_id = (int) $locations[ $location ];
 	$items   = wp_get_nav_menu_items( $menu_id );
 
+	$target = cofifi_menu_link_key( get_permalink( $page_id ) );
+
 	if ( $items ) {
 		foreach ( $items as $item ) {
+			// The provisioner links pages as custom URLs, so match on where an
+			// item goes as well as on the page it points at.
 			if ( 'post_type' === $item->type && (int) $item->object_id === (int) $page_id ) {
+				return;
+			}
+			if ( $target && cofifi_menu_link_key( $item->url ) === $target ) {
 				return;
 			}
 		}
@@ -323,6 +331,64 @@ function cofifi_bootstrap_menu_item( $location, $label, $page_id ) {
 		'menu-item-type'      => 'post_type',
 		'menu-item-status'    => 'publish',
 	) );
+}
+
+/**
+ * Where a menu link goes, as a comparable key: path and query, no host, no
+ * trailing slash. Empty for links that go nowhere.
+ *
+ * @param string $url Link URL.
+ * @return string
+ */
+function cofifi_menu_link_key( $url ) {
+	$parts = wp_parse_url( (string) $url );
+
+	if ( ! $parts || ( empty( $parts['path'] ) && empty( $parts['host'] ) ) ) {
+		return '';
+	}
+
+	$key = strtolower( untrailingslashit( isset( $parts['path'] ) ? $parts['path'] : '' ) );
+
+	return isset( $parts['query'] ) ? $key . '?' . $parts['query'] : $key;
+}
+
+/**
+ * Remove top-level menu items that link to the same place as an earlier one.
+ *
+ * Earlier bootstraps appended a second "Gallery" to the primary menu on
+ * installs where the provisioner had already linked it as a custom URL. The
+ * first item, in menu order, is kept.
+ *
+ * @param string $location Theme menu location.
+ */
+function cofifi_bootstrap_dedupe_menu( $location ) {
+	$locations = get_nav_menu_locations();
+
+	if ( empty( $locations[ $location ] ) ) {
+		return;
+	}
+
+	$items = wp_get_nav_menu_items( (int) $locations[ $location ] );
+	$seen  = array();
+
+	foreach ( (array) $items as $item ) {
+		if ( (int) $item->menu_item_parent ) {
+			continue;
+		}
+
+		$key = cofifi_menu_link_key( $item->url );
+
+		if ( '' === $key || '#' === substr( (string) $item->url, 0, 1 ) ) {
+			continue;
+		}
+
+		if ( isset( $seen[ $key ] ) ) {
+			wp_delete_post( $item->ID, true );
+			continue;
+		}
+
+		$seen[ $key ] = true;
+	}
 }
 
 /**
