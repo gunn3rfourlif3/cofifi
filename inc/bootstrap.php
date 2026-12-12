@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COFIFI_BOOTSTRAP', 12 );
+define( 'COFIFI_BOOTSTRAP', 13 );
 
 /**
  * Run any bootstrap steps this install has not reached yet.

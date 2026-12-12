@@ -20,12 +20,11 @@
  *  - The price list calls the cordials "CBD plus cordial". Every bottle is
  *    printed "THC CORDIAL". The packaging is what a customer holds, so they are
  *    listed as THC and carry the THC notice. Confirmed with the owner.
- *  - No 250 g bag has been photographed — every photo is a 10 g drip bag. The
- *    250 g line reuses the existing studio packshots. Ashwagandha and Magic Dose
- *    have no packshot of their own and share pack-hero.webp; both need a real
- *    photograph before launch.
- *  - There is no photograph of a plain Ethiopian drip bag either; it borrows the
- *    250 g packshot.
+ *  - The 250 g bags (Ethiopian, CBD + Coffee Plus, Ashwagandha, Magic Dose)
+ *    have their own photographs from 12 December 2026. CBD Coffee Focus 250 g
+ *    still uses the older studio packshot.
+ *  - There is no photograph of a plain Ethiopian drip bag; it borrows the old
+ *    250 g packshot (prod-coffee-sq.webp).
  *  - No strength is printed on any 250 g bag in the material supplied, so none is
  *    stated here. The 10 g bags state theirs because the bags do.
  *
@@ -116,7 +115,7 @@ function cofifi_catalogue() {
 			'renames'    => array( 'COF-COFFEE-250' ),
 			'name'       => __( 'Ethiopian Coffee — 250 g', 'cofifi' ),
 			'price'      => '150.00',
-			'image'      => 'prod-coffee-sq.webp',
+			'image'      => 'prod-ethiopian-250-sq.webp',
 			'cats'       => array( 'coffee' ),
 			'featured'   => true,
 			'weight'     => '0.25',
@@ -151,8 +150,8 @@ function cofifi_catalogue() {
 			'sku'        => 'COF-PLUS-250',
 			'renames'    => array( 'COF-CBD-THC150-250', 'COF-CBD-250' ),
 			'name'       => __( 'CBD + Coffee Plus — 250 g', 'cofifi' ),
-			'price'      => '300.00',
-			'image'      => 'prod-cbd750-sq.webp',
+			'price'      => '250.00',
+			'image'      => 'prod-cbd-plus-250-sq.webp',
 			'cats'       => array( 'coffee', 'cbd', 'cbd-plus', 'thc' ),
 			'featured'   => true,
 			'weight'     => '0.25',
@@ -171,7 +170,7 @@ function cofifi_catalogue() {
 			'sku'        => 'COF-ASH-250',
 			'name'       => __( 'Ashwagandha Coffee — 250 g', 'cofifi' ),
 			'price'      => '250.00',
-			'image'      => 'pack-hero.webp', // No Ashwagandha packshot yet.
+			'image'      => 'prod-ashwagandha-250-sq.webp',
 			'cats'       => array( 'coffee' ),
 			'featured'   => false,
 			'weight'     => '0.25',
@@ -188,7 +187,7 @@ function cofifi_catalogue() {
 			'sku'        => 'COF-MAGIC-250',
 			'name'       => __( 'Magic Dose Coffee — 250 g', 'cofifi' ),
 			'price'      => '300.00',
-			'image'      => 'pack-hero.webp', // No Magic Dose packshot yet.
+			'image'      => 'prod-magic-dose-250-sq.webp',
 			'cats'       => array( 'coffee' ),
 			'featured'   => false,
 			'weight'     => '0.25',
