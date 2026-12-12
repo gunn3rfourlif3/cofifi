@@ -30,6 +30,17 @@ function cofifi_enqueue_assets() {
 		file_exists( $light ) ? filemtime( $light ) : COFIFI_VERSION
 	);
 
+	// Cart and checkout (Woo blocks) — numbered step cards, sticky summary.
+	if ( function_exists( 'is_checkout' ) && ( is_checkout() || is_cart() ) ) {
+		$checkout = COFIFI_DIR . '/assets/css/checkout.css';
+		wp_enqueue_style(
+			'cofifi-checkout',
+			COFIFI_URI . '/assets/css/checkout.css',
+			array( 'cofifi-light' ),
+			file_exists( $checkout ) ? filemtime( $checkout ) : COFIFI_VERSION
+		);
+	}
+
 	wp_enqueue_script(
 		'cofifi',
 		COFIFI_URI . '/assets/js/theme.js',
