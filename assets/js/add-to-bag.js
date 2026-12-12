@@ -10,8 +10,8 @@
  *
  * Progressive: with JS off, or if anything fails (a product that needs
  * options, a stock error, a network error), the normal Woo link or form
- * submission runs instead. Reduced-motion visitors get the state changes
- * without the flight.
+ * submission runs instead. Reduced-motion visitors get a short, straight
+ * glide to the bag in place of the full flight.
  */
 (function () {
 	'use strict';
@@ -55,7 +55,7 @@
 
 	/* -- 2. The flight ----------------------------------------------------- */
 	function fly(img, bag) {
-		if (reduce || !img || !bag || !img.animate) { return Promise.resolve(); }
+		if (!img || !bag || !img.animate) { return Promise.resolve(); }
 		var from = img.getBoundingClientRect();
 		var to = bag.getBoundingClientRect();
 		if (!from.width) { return Promise.resolve(); }
@@ -72,6 +72,17 @@
 
 		var dx = (to.left + to.width / 2) - (from.left + from.width / 2);
 		var dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+
+		// Reduced motion: a short, straight glide that shrinks and fades —
+		// no arc, spin or sparks.
+		if (reduce) {
+			return ghost.animate([
+				{ transform: 'translate(0,0) scale(.6)', borderRadius: '8px', opacity: 0.9 },
+				{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.1)', borderRadius: '50%', opacity: 0 }
+			], { duration: 450, easing: 'ease-in-out', fill: 'forwards' })
+				.finished.then(function () { ghost.remove(); }, function () { ghost.remove(); });
+		}
+
 		var lift = Math.min(160, Math.abs(dy) * 0.35 + 60);
 
 		var flight = ghost.animate([

@@ -1928,7 +1928,7 @@ html.age-gate-open body { overflow: hidden; }
 @keyframes bag-ripple { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-	.bag-ghost, .bag-spark, .bag-ripple { display: none; }
+	.bag-spark, .bag-ripple { display: none; }
 	.cart-link.is-catching .icon,
 	.cart-link.is-catching .cart-link__count { animation: none; }
 }
