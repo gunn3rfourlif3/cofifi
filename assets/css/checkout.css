@@ -42,7 +42,7 @@ body.woocommerce-cart {
 	margin: 0;
 }
 :is(.wp-block-woocommerce-checkout, .wp-block-woocommerce-cart) .wc-block-components-sidebar-layout .wc-block-components-main {
-	flex: 1 1 560px;
+	flex: 1 1 520px;
 	min-width: 0;
 	width: auto;
 	padding: 0;
@@ -661,6 +661,19 @@ html[data-theme="light"] :is(.wp-block-woocommerce-checkout, .wp-block-woocommer
 		width: 100% !important;
 		position: static !important;
 	}
+}
+/* Woo tags the layout is-medium / is-small / is-mobile from the width the
+   checkout actually has, not the window. At those sizes the two columns no
+   longer fit side by side, so stack them and never let the summary stick:
+   a sticky summary in a stacked layout slides over the form and eats clicks. */
+:is(.wp-block-woocommerce-checkout, .wp-block-woocommerce-cart) .wc-block-components-sidebar-layout:is(.is-medium, .is-small, .is-mobile) .wc-block-components-main,
+:is(.wp-block-woocommerce-checkout, .wp-block-woocommerce-cart) .wc-block-components-sidebar-layout:is(.is-medium, .is-small, .is-mobile) .wc-block-components-sidebar {
+	flex: 1 1 100% !important;
+	width: 100% !important;
+}
+:is(.wp-block-woocommerce-checkout, .wp-block-woocommerce-cart) .wc-block-components-sidebar-layout:is(.is-medium, .is-small, .is-mobile) .wc-block-components-sidebar {
+	position: static !important;
+	order: -1;
 }
 /* Mobile: Woo repeats the summary above Place order; it is not a step. */
 :is(.wp-block-woocommerce-checkout, .wp-block-woocommerce-cart) .checkout-order-summary-block-fill-wrapper .wc-block-components-checkout-step__title::before { display: none; }
