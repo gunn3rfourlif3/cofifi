@@ -23,4 +23,5 @@ require_once COFIFI_DIR . '/inc/theme-switch.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once COFIFI_DIR . '/inc/woocommerce.php';
+	require_once COFIFI_DIR . '/inc/shipping.php';
 }

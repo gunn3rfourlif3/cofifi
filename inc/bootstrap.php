@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COFIFI_BOOTSTRAP', 14 );
+define( 'COFIFI_BOOTSTRAP', 15 );
 
 /**
  * Run any bootstrap steps this install has not reached yet.
@@ -35,6 +35,9 @@ function cofifi_bootstrap() {
 	cofifi_bootstrap_retire_thc_claim();
 	cofifi_bootstrap_footer_shop_menu();
 	cofifi_bootstrap_checkout();
+	if ( function_exists( 'cofifi_tcg_install' ) ) {
+		cofifi_tcg_install(); // Courier Guy on every South African zone.
+	}
 	cofifi_bootstrap_dedupe_menu( 'primary' );
 }
 
@@ -208,7 +211,8 @@ function cofifi_bootstrap_retire_thc_claim() {
  *  - Manual EFT as well, with the order held until the money clears. That is
  *    WooCommerce's own "Direct bank transfer": it puts the order on hold and
  *    leaves stock reserved until someone marks it paid.
- *  - Flat-rate delivery, one zone for South Africa.
+ *  - Flat-rate delivery, one zone for South Africa. Superseded 17 Dec 2026 by
+ *    The Courier Guy (inc/shipping.php); the flat rate stays, switched off.
  *
  * Both only ever fill in what has never been set. A gateway someone has opened
  * and saved in wp-admin, or any shipping zone at all, means the shop has
