@@ -224,3 +224,7 @@ html[data-theme="light"] .woocommerce div.product .stock.out-of-stock { color: #
 html[data-theme="light"] .woocommerce table.shop_table { background: var(--surface); }
 html[data-theme="light"] .woocommerce table.shop_table th { color: var(--muted); }
 html[data-theme="light"] .woocommerce-error { color: #7a2620; }
+
+/* Header bag badge: white on the darker light-theme teal. */
+html[data-theme="light"] .cart-link__count { color: #fff; }
+html[data-theme="light"] .cart-link.has-items { background: rgba(31, 111, 99, .08); }

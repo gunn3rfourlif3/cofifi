@@ -240,4 +240,24 @@
 			});
 		});
 	});
+	// Keep the header bag in step with the block cart and checkout, which
+	// change quantities through the Store API and never fire Woo's fragments.
+	// Runs on load: this file can be printed before wp-data is.
+	window.addEventListener('load', function () {
+		if (!window.wp || !window.wp.data || !window.wp.data.subscribe) { return; }
+		var lastCount = null;
+		window.wp.data.subscribe(function () {
+			var store = window.wp.data.select('wc/store/cart');
+			if (!store || !store.getCartData || !store.hasFinishedResolution || !store.hasFinishedResolution('getCartData')) { return; }
+			var count = store.getCartData().itemsCount;
+			if (typeof count !== 'number' || count === lastCount) { return; }
+			lastCount = count;
+			document.querySelectorAll('.cart-link').forEach(function (link) {
+				var el = link.querySelector('.cart-link__count');
+				if (el) { el.textContent = count; }
+				link.dataset.count = count;
+				link.classList.toggle('has-items', count > 0);
+			});
+		});
+	});
 }());

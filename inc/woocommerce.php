@@ -128,7 +128,7 @@ add_filter( 'woocommerce_add_to_cart_fragments', 'cofifi_cart_fragment' );
 function cofifi_cart_link() {
 	$count = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
 	?>
-	<a class="cart-link" href="<?php echo esc_url( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ) ); ?>">
+	<a class="cart-link<?php echo $count ? ' has-items' : ''; ?>" href="<?php echo esc_url( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ) ); ?>" data-count="<?php echo esc_attr( $count ); ?>">
 		<span class="screen-reader-text"><?php esc_html_e( 'View cart', 'cofifi' ); ?></span>
 		<?php cofifi_icon( 'bag', 18 ); ?>
 		<span class="cart-link__count"><?php echo esc_html( $count ); ?></span>
